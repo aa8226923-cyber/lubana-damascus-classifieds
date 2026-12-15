@@ -10,7 +10,7 @@
 <meta property="og:description" content="انشر إعلانك مجاناً في دمشق والريف. كل إعلان يُراجع قبل النشر.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b1020'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4af37' font-family='serif'%3EL%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"لوبانا ماليل | إعلانات دمشق والريف","inLanguage":["ar","en"],"description":"Classifieds for Damascus and Rif Damascus, free posting, reviewed ads."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"لوبانا ماليل | إعلانات دمشق والريف","inLanguage":["ar","en","tr"],"description":"Classifieds for Damascus and Rif Damascus, free posting, reviewed ads."}</script>
 <style>
 :root{--burg:#5b1020;--burg2:#7a1a2e;--gold:#d4af37;--gold2:#f0d98c;--cream:#fdf8ef;--ink:#2b1a1e;--mut:#7a656a;--card:#fff;--line:#eeddc9}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -75,7 +75,7 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 <div class="logo">L</div>
 <div class="brand"><b data-i="brand">لوبانا ماليل | إعلانات دمشق والريف</b><span data-i="tag">انشر مجاناً — كل إعلان يُراجع قبل النشر</span></div>
 <div class="sp"></div>
-<div class="lang"><button class="on" data-lang="ar" onclick="setLang('ar')">عربي</button> <button data-lang="en" onclick="setLang('en')">EN</button></div>
+<div class="lang"><button class="on" data-lang="ar" onclick="setLang('ar')">عربي</button> <button data-lang="en" onclick="setLang('en')">EN</button> <button data-lang="tr" onclick="setLang('tr')">TR</button></div>
 </div></header>
 
 <div class="hero">
@@ -159,65 +159,66 @@ footer h3{color:var(--gold2);margin-bottom:8px}
    It is assembled on click only and never shown as visible text. Empty = email fallback. */
 const CONFIG={whatsappParts:["905","372","582582"],email:"contact@ahmadhilal-design.fr"};
 const CATS=[
-["realestate","عقارات","Real estate","M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"],
-["cars","سيارات ومركبات","Cars","M4 16l2-6h12l2 6M4 16h16M4 16v3M20 16v3M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"],
-["phones","موبايلات وإلكترونيات","Phones & electronics","M8 3h8v18H8zM11 18h2"],
-["furniture","أثاث ومنزل","Furniture & home","M5 11V7a3 3 0 013-3h8a3 3 0 013 3v4M3 13a2 2 0 014 0v2h10v-2a2 2 0 014 0v4H3zM5 20v-3M19 20v-3"],
-["jobs","وظائف وطلب عمل","Jobs","M4 8h16v11H4zM9 8V5h6v3M4 13h16"],
-["services","حرفيين وخدمات","Craftsmen & services","M14 6a4 4 0 105 5L21 9l-3-3-2 2a4 4 0 00-2-2zM13 11L4 20l-1-1 9-9"],
-["rural","زراعة وريف","Agriculture & rural","M12 21V9M12 9C12 5 9 3 5 3c0 4 2 7 7 6zM12 13c0-4 3-6 7-6 0 4-2 7-7 6z"],
-["clothing","ملابس وأطفال","Clothing & kids","M9 4L4 8l3 3 2-1v10h6V10l2 1 3-3-5-4a3 3 0 01-6 0z"],
-["lessons","دروس ودورات","Lessons & courses","M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h14"],
-["free","مجاني وخيري","Free & charity","M12 20s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"]];
-const AREAS=[["دمشق — المزة","Damascus — Mezzeh"],["دمشق — الشعلان","Damascus — Shaalan"],["دمشق — جرمانا","Damascus — Jaramana"],["دمشق — كفرسوسة","Damascus — Kafr Sousa"],["دمشق — برزة","Damascus — Barzeh"],["دمشق — القدم","Damascus — Al-Qadam"],["دوما","Douma"],["حرستا","Harasta"],["عربين","Arbin"],["جرمانا","Jaramana"],["صحنايا","Sahnaya"],["أشرفية صحنايا","Ashrafiyat Sahnaya"],["داريا","Daraya"],["معضمية الشام","Muadamiyat al-Sham"],["قطنا","Qatana"],["التل","Al-Tal"],["يبرود","Yabroud"],["النبك","Al-Nabk"],["الزبداني","Zabadani"],["صيدنايا","Saidnaya"],["معربا","Maaraba"],["ببيلا","Babila"],["السيدة زينب","Sayyida Zaynab"],["خان الشيح","Khan al-Shih"]];
+["realestate","عقارات","Real estate","Gayrimenkul","M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"],
+["cars","سيارات ومركبات","Cars","Araçlar","M4 16l2-6h12l2 6M4 16h16M4 16v3M20 16v3M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"],
+["phones","موبايلات وإلكترونيات","Phones & electronics","Telefon ve elektronik","M8 3h8v18H8zM11 18h2"],
+["furniture","أثاث ومنزل","Furniture & home","Mobilya ve ev","M5 11V7a3 3 0 013-3h8a3 3 0 013 3v4M3 13a2 2 0 014 0v2h10v-2a2 2 0 014 0v4H3zM5 20v-3M19 20v-3"],
+["jobs","وظائف وطلب عمل","Jobs","İş ilanları","M4 8h16v11H4zM9 8V5h6v3M4 13h16"],
+["services","حرفيين وخدمات","Craftsmen & services","Ustalar ve hizmetler","M14 6a4 4 0 105 5L21 9l-3-3-2 2a4 4 0 00-2-2zM13 11L4 20l-1-1 9-9"],
+["rural","زراعة وريف","Agriculture & rural","Tarım ve kırsal","M12 21V9M12 9C12 5 9 3 5 3c0 4 2 7 7 6zM12 13c0-4 3-6 7-6 0 4-2 7-7 6z"],
+["clothing","ملابس وأطفال","Clothing & kids","Giyim ve çocuk","M9 4L4 8l3 3 2-1v10h6V10l2 1 3-3-5-4a3 3 0 01-6 0z"],
+["lessons","دروس ودورات","Lessons & courses","Dersler ve kurslar","M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h14"],
+["free","مجاني وخيري","Free & charity","Ücretsiz ve yardım","M12 20s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"]];
+const AREAS=[["دمشق — المزة","Damascus — Mezzeh","Şam — Mezze"],["دمشق — الشعلان","Damascus — Shaalan","Şam — Şalan"],["دمشق — جرمانا","Damascus — Jaramana","Şam — Ceremana"],["دمشق — كفرسوسة","Damascus — Kafr Sousa","Şam — Kefer Susa"],["دمشق — برزة","Damascus — Barzeh","Şam — Berze"],["دمشق — القدم","Damascus — Al-Qadam","Şam — Kadam"],["دوما","Douma","Duma"],["حرستا","Harasta","Haresta"],["عربين","Arbin","Arbin"],["جرمانا","Jaramana","Ceremana"],["صحنايا","Sahnaya","Sahnaya"],["أشرفية صحنايا","Ashrafiyat Sahnaya","Eşrefiyet Sahnaya"],["داريا","Daraya","Daraya"],["معضمية الشام","Muadamiyat al-Sham","Muaddamiyetü'ş-Şam"],["قطنا","Qatana","Katana"],["التل","Al-Tal","Tel"],["يبرود","Yabroud","Yabrud"],["النبك","Al-Nabk","Nebk"],["الزبداني","Zabadani","Zebedani"],["صيدنايا","Saidnaya","Seydnaya"],["معربا","Maaraba","Maaraba"],["ببيلا","Babila","Babila"],["السيدة زينب","Sayyida Zaynab","Seyyide Zeyneb"],["خان الشيح","Khan al-Shih","Han eş-Şih"]];
 const GRAD=["linear-gradient(135deg,#7a1a2e,#c98a2d)","linear-gradient(135deg,#5b1020,#a33)","linear-gradient(135deg,#8a5a17,#d4af37)","linear-gradient(135deg,#4a2c4a,#7a1a2e)","linear-gradient(135deg,#274156,#5b7a99)"];
 /* Example cards ONLY — clearly labelled «مثال», not real ads. Replace with real listings before launch. */
 const ADS=[
-["realestate","مثال: شقة غرفتين للإيجار","Example: Two-bedroom apartment for rent","—",0],
-["cars","مثال: سيارة عائلية للبيع","Example: Family car for sale","—",9],
-["phones","مثال: موبايل مستعمل بحالة ممتازة","Example: Used phone in excellent condition","—",6],
-["furniture","مثال: صالون مستعمل نظيف","Example: Clean used living-room set","—",10],
-["jobs","مثال: مطلوب بائع لمحل","Example: Shop salesperson wanted","—",1],
-["services","مثال: كهربائي منازل","Example: Home electrician","—",12],
-["rural","مثال: منتجات ريفية بلدية","Example: Local rural products","—",15],
-["clothing","مثال: ملابس أطفال","Example: Children's clothing","—",7],
-["lessons","مثال: دروس رياضيات","Example: Mathematics lessons","—",14],
-["free","مثال: أغراض للتبرع","Example: Items for donation","free",13]];
+["realestate","مثال: شقة غرفتين للإيجار","Example: Two-bedroom apartment for rent","Örnek: Kiralık iki odalı daire","—",0],
+["cars","مثال: سيارة عائلية للبيع","Example: Family car for sale","Örnek: Satılık aile arabası","—",9],
+["phones","مثال: موبايل مستعمل بحالة ممتازة","Example: Used phone in excellent condition","Örnek: Mükemmel durumda ikinci el telefon","—",6],
+["furniture","مثال: صالون مستعمل نظيف","Example: Clean used living-room set","Örnek: Temiz ikinci el oturma grubu","—",10],
+["jobs","مثال: مطلوب بائع لمحل","Example: Shop salesperson wanted","Örnek: Mağaza satış elemanı aranıyor","—",1],
+["services","مثال: كهربائي منازل","Example: Home electrician","Örnek: Ev elektrikçisi","—",12],
+["rural","مثال: منتجات ريفية بلدية","Example: Local rural products","Örnek: Yöresel köy ürünleri","—",15],
+["clothing","مثال: ملابس أطفال","Example: Children's clothing","Örnek: Çocuk giyimi","—",7],
+["lessons","مثال: دروس رياضيات","Example: Mathematics lessons","Örnek: Matematik dersleri","—",14],
+["free","مثال: أغراض للتبرع","Example: Items for donation","Örnek: Bağış için eşyalar","free",13]];
 let lang="ar",selCat="",selArea="";
-const L={ar:1,en:2};
-function areaName(i){return AREAS[i][lang==="ar"?0:1]}
+const L={ar:1,en:2,tr:3};const AI={ar:0,en:1,tr:2};
+function areaName(i){return AREAS[i][AI[lang]]}
 function catName(id){const c=CATS.find(x=>x[0]===id);return c?c[L[lang]]:id}
 function buildCats(){document.getElementById("cats").innerHTML=CATS.map(c=>
-`<div class="cat ${selCat===c[0]?'on':''}" onclick="pickCat('${c[0]}')"><svg viewBox="0 0 24 24"><path d="${c[3]}"/></svg><b>${c[L[lang]]}</b><span>${lang==='ar'?'انشر أول إعلان':'Post the first ad'}</span></div>`).join("");
-const fc=document.getElementById("fcat");fc.innerHTML=`<option value="">${lang==='ar'?'كل الأقسام':'All categories'}</option>`+CATS.map(c=>`<option value="${c[0]}" ${selCat===c[0]?'selected':''}>${c[L[lang]]}</option>`).join("");}
+`<div class="cat ${selCat===c[0]?'on':''}" onclick="pickCat('${c[0]}')"><svg viewBox="0 0 24 24"><path d="${c[4]}"/></svg><b>${c[L[lang]]}</b><span>${lang==='ar'?'انشر أول إعلان':lang==='tr'?'İlk ilanı yayınla':'Post the first ad'}</span></div>`).join("");
+const fc=document.getElementById("fcat");fc.innerHTML=`<option value="">${lang==='ar'?'كل الأقسام':lang==='tr'?'Tüm kategoriler':'All categories'}</option>`+CATS.map(c=>`<option value="${c[0]}" ${selCat===c[0]?'selected':''}>${c[L[lang]]}</option>`).join("");}
 function buildAreas(){document.getElementById("areas").innerHTML=AREAS.map((a,i)=>`<button class="${selArea===String(i)?'on':''}" onclick="pickArea('${i}')">${areaName(i)}</button>`).join("");
-const fa=document.getElementById("farea");fa.innerHTML=`<option value="">${lang==='ar'?'كل المناطق':'All areas'}</option>`+AREAS.map((a,i)=>`<option value="${i}" ${selArea===String(i)?'selected':''}>${areaName(i)}</option>`).join("");}
+const fa=document.getElementById("farea");fa.innerHTML=`<option value="">${lang==='ar'?'كل المناطق':lang==='tr'?'Tüm bölgeler':'All areas'}</option>`+AREAS.map((a,i)=>`<option value="${i}" ${selArea===String(i)?'selected':''}>${areaName(i)}</option>`).join("");}
 function pickCat(id){selCat=selCat===id?"":id;buildCats();render()}
 function pickArea(a){selArea=selArea===a?"":a;buildAreas();render()}
 function render(){selCat=document.getElementById("fcat").value;selArea=document.getElementById("farea").value;
 const q=document.getElementById("q").value.trim().toLowerCase();
-const list=ADS.filter(a=>(!selCat||a[0]===selCat)&&(!selArea||String(a[4])===selArea)&&(!q||a[1].toLowerCase().includes(q)||a[2].toLowerCase().includes(q)||AREAS[a[4]][0].includes(q)||AREAS[a[4]][1].toLowerCase().includes(q)));
+const list=ADS.filter(a=>(!selCat||a[0]===selCat)&&(!selArea||String(a[5])===selArea)&&(!q||a[1].toLowerCase().includes(q)||a[2].toLowerCase().includes(q)||a[3].toLowerCase().includes(q)||AREAS[a[5]][0].includes(q)||AREAS[a[5]][1].toLowerCase().includes(q)||AREAS[a[5]][2].toLowerCase().includes(q)));
 document.getElementById("cards").innerHTML=list.map((a,i)=>
-`<article class="card"><div class="ph" style="background:${GRAD[i%GRAD.length]}"><span class="badge">${lang==='ar'?'مثال':'Example'}</span>${catName(a[0])}</div>
-<div class="bd"><h3>${lang==='ar'?a[1]:a[2]}</h3><div class="price">${a[3]==='free'?(lang==='ar'?'مجاني':'Free'):a[3]}</div><div class="meta">${areaName(a[4])} · ${catName(a[0])}</div></div></article>`).join("");
+`<article class="card"><div class="ph" style="background:${GRAD[i%GRAD.length]}"><span class="badge">${lang==='ar'?'مثال':lang==='tr'?'Örnek':'Example'}</span>${catName(a[0])}</div>
+<div class="bd"><h3>${a[L[lang]]}</h3><div class="price">${a[4]==='free'?(lang==='ar'?'مجاني':lang==='tr'?'Ücretsiz':'Free'):a[4]}</div><div class="meta">${areaName(a[5])} · ${catName(a[0])}</div></div></article>`).join("");
 document.getElementById("empty").style.display=list.length?"none":"block";buildCats();buildAreas();}
 function submitAd(){const n=CONFIG.whatsappParts.join("");
-const text=(lang==="ar"?['مرحباً لوبانا، بدي انشر إعلان مجاناً:', 'العنوان:', 'القسم:', 'السعر:', 'المنطقة:', 'رقم التواصل:', '(سأرسل الصور هنا)']:['Hello Lubana, I would like to post a free ad:', 'Title:', 'Category:', 'Price:', 'Area:', 'Contact number:', '(I will send the photos here)']).join("\n");
+const text=(lang==="ar"?['مرحباً لوبانا، بدي انشر إعلان مجاناً:', 'العنوان:', 'القسم:', 'السعر:', 'المنطقة:', 'رقم التواصل:', '(سأرسل الصور هنا)']:lang==="tr"?['Merhaba Lubana, ücretsiz bir ilan yayınlamak istiyorum:', 'Başlık:', 'Kategori:', 'Fiyat:', 'Bölge:', 'İletişim numarası:', '(Fotoğrafları buradan göndereceğim)']:['Hello Lubana, I would like to post a free ad:', 'Title:', 'Category:', 'Price:', 'Area:', 'Contact number:', '(I will send the photos here)']).join("\n");
 const msg=encodeURIComponent(text);
 if(n){window.open("https://wa.me/"+n+"?text="+msg,"_blank")}
-else{window.location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(lang==="ar"?"نشر إعلان مجاني — إعلانات دمشق والريف":"Free ad posting — Damascus & Countryside Classifieds")+"&body="+msg}}
+else{window.location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(lang==="ar"?"نشر إعلان مجاني — إعلانات دمشق والريف":lang==="tr"?"Ücretsiz ilan yayınlama — Şam ve Kırsalı İlanları":"Free ad posting — Damascus & Countryside Classifieds")+"&body="+msg}}
 const I18N={
-en:{brand:"Lubana Maleel | Damascus & Countryside Classifieds",tag:"Post free — every ad reviewed",h1:"Buy & sell in Damascus and the countryside<br><em>Post your ad for free</em>",hp:"Real estate, cars, phones, furniture, jobs and craftsmen — a local platform run by Lubana Maleel. Every ad is reviewed before publishing, so no fake ads.",cta:"Post your ad free on WhatsApp",ctas:"Send photo + title + price + area",trust:"✓ Reviewed before publishing · ✓ Clear price & area · ✓ Basic posting is free",cats:"Categories",catss:"Tap a category to filter listings",areas:"Areas",areass:"Damascus neighborhoods and Rif Damascus towns",latest:"Latest listings",latests:"These are example cards showing how an ad looks — not real ads. Yours could be first here.",empty:"No matching results — try another category or area, or post your ad free.",how:"How to post your ad?",s1t:"Send it on WhatsApp",s1:"Clear photo, title, price, area and contact number.",s2t:"We review it",s2:"We check the photo, price, area and contact number before publishing.",s3t:"It goes live free",s3:"Your ad appears here with call and WhatsApp buttons and a clear publish date.",rules:"Trust & posting rules",r1:"Every ad is reviewed by Lubana before publishing: clear photos, clear price, clear area.",r2:"No fake ads or misleading prices — violating ads are removed.",r3:"Price in USD or SYP exactly as the advertiser wrote it, no conversion by us.",r4:"Meet in a public, safe place and inspect before paying. Never send money in advance to someone you don't know.",r5:"Basic posting is free. Optional paid options later: featured ad, pinning, shop pages.",ctah:"Something to sell or rent?",ctap:"Post it free today and let Damascus and the countryside see it. Sending takes one minute on WhatsApp.",cta2:"Post your ad free",brand2:"Lubana Maleel | Damascus & Countryside Classifieds",foot:"A local classifieds platform run by Lubana Maleel, part of the Ahmad Hilal Design network. Contact: <a href=\"mailto:contact@ahmadhilal-design.fr\">contact@ahmadhilal-design.fr</a>"}};
+en:{brand:"Lubana Maleel | Damascus & Countryside Classifieds",tag:"Post free — every ad reviewed",h1:"Buy & sell in Damascus and the countryside<br><em>Post your ad for free</em>",hp:"Real estate, cars, phones, furniture, jobs and craftsmen — a local platform run by Lubana Maleel. Every ad is reviewed before publishing, so no fake ads.",cta:"Post your ad free on WhatsApp",ctas:"Send photo + title + price + area",trust:"✓ Reviewed before publishing · ✓ Clear price & area · ✓ Basic posting is free",cats:"Categories",catss:"Tap a category to filter listings",areas:"Areas",areass:"Damascus neighborhoods and Rif Damascus towns",latest:"Latest listings",latests:"These are example cards showing how an ad looks — not real ads. Yours could be first here.",empty:"No matching results — try another category or area, or post your ad free.",how:"How to post your ad?",s1t:"Send it on WhatsApp",s1:"Clear photo, title, price, area and contact number.",s2t:"We review it",s2:"We check the photo, price, area and contact number before publishing.",s3t:"It goes live free",s3:"Your ad appears here with call and WhatsApp buttons and a clear publish date.",rules:"Trust & posting rules",r1:"Every ad is reviewed by Lubana before publishing: clear photos, clear price, clear area.",r2:"No fake ads or misleading prices — violating ads are removed.",r3:"Price in USD or SYP exactly as the advertiser wrote it, no conversion by us.",r4:"Meet in a public, safe place and inspect before paying. Never send money in advance to someone you don't know.",r5:"Basic posting is free. Optional paid options later: featured ad, pinning, shop pages.",ctah:"Something to sell or rent?",ctap:"Post it free today and let Damascus and the countryside see it. Sending takes one minute on WhatsApp.",cta2:"Post your ad free",brand2:"Lubana Maleel | Damascus & Countryside Classifieds",foot:"A local classifieds platform run by Lubana Maleel, part of the Ahmad Hilal Design network. Contact: <a href=\"mailto:contact@ahmadhilal-design.fr\">contact@ahmadhilal-design.fr</a>"},tr:{brand:"Lubana Maleel | Şam ve Kırsalı İlanları",tag:"Ücretsiz yayınla — her ilan incelenir",h1:"Şam ve kırsalında al & sat<br><em>İlanınızı ücretsiz yayınlayın</em>",hp:"Gayrimenkul, araç, telefon, mobilya, iş ve ustalar — Lubana Maleel tarafından yönetilen yerel bir platform. Her ilan yayınlanmadan önce incelenir; sahte ilan yok.",cta:"WhatsApp ile ücretsiz ilan verin",ctas:"Fotoğraf + başlık + fiyat + bölge gönderin",trust:"✓ Yayın öncesi inceleme · ✓ Net fiyat ve bölge · ✓ Temel yayın ücretsiz",cats:"Kategoriler",catss:"İlanları filtrelemek için bir kategoriye dokunun",areas:"Bölgeler",areass:"Şam mahalleleri ve Şam kırsalı kasabaları",latest:"Son ilanlar",latests:"Bunlar bir ilanın nasıl göründüğünü gösteren örnek kartlardır — gerçek ilan değildir. İlki sizinki olabilir.",empty:"Eşleşen sonuç yok — başka bir kategori veya bölge deneyin ya da ilanınızı ücretsiz yayınlayın.",how:"İlanınızı nasıl yayınlarsınız?",s1t:"WhatsApp ile gönderin",s1:"Net fotoğraf, başlık, fiyat, bölge ve iletişim numarası.",s2t:"İnceliyoruz",s2:"Yayınlamadan önce fotoğrafı, fiyatı, bölgeyi ve iletişim numarasını kontrol ediyoruz.",s3t:"Ücretsiz yayınlanıyor",s3:"İlanınız arama ve WhatsApp düğmeleri ile net bir yayın tarihiyle burada görünür.",rules:"Güven ve yayın kuralları",r1:"Her ilan yayınlanmadan önce Lubana tarafından incelenir: net fotoğraflar, net fiyat, net bölge.",r2:"Sahte ilan veya yanıltıcı fiyat yok — kurala uymayan ilanlar kaldırılır.",r3:"Fiyat, ilan sahibinin yazdığı gibi dolar veya Suriye lirası cinsindendir; biz çeviri yapmıyoruz.",r4:"Güvenli ve halka açık bir yerde buluşun, ödemeden önce kontrol edin. Tanımadığınız birine asla önceden para göndermeyin.",r5:"Temel yayın ücretsizdir. Daha sonra isteğe bağlı ücretli seçenekler: öne çıkan ilan, sabitleme, mağaza sayfaları.",ctah:"Satılık veya kiralık bir şeyiniz mi var?",ctap:"Bugün ücretsiz yayınlayın, Şam ve kırsalı görsün. Göndermek WhatsApp'ta bir dakika sürer.",cta2:"Ücretsiz ilan verin",brand2:"Lubana Maleel | Şam ve Kırsalı İlanları",foot:"Lubana Maleel tarafından yönetilen, Ahmad Hilal Design ağının bir parçası olan yerel bir ilan platformu. İletişim: <a href=\"mailto:contact@ahmadhilal-design.fr\">contact@ahmadhilal-design.fr</a>"}};
 const AR={};document.querySelectorAll("[data-i]").forEach(e=>AR[e.dataset.i]=e.innerHTML);
-function setLang(l){lang=l==="en"?"en":"ar";try{localStorage.setItem("lubana-classifieds-lang",lang)}catch(e){}
+function setLang(l){lang=(l==="en"||l==="tr")?l:"ar";try{localStorage.setItem("lubana-classifieds-lang",lang)}catch(e){}
 document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.title=lang==="ar"?"لوبانا ماليل | إعلانات دمشق والريف — انشر إعلانك مجاناً":"Lubana Maleel | Damascus & Countryside Classifieds — Post your ad free";
+document.title=lang==="ar"?"لوبانا ماليل | إعلانات دمشق والريف — انشر إعلانك مجاناً":lang==="tr"?"Lubana Maleel | Şam ve Kırsalı İlanları — İlanınızı ücretsiz yayınlayın":"Lubana Maleel | Damascus & Countryside Classifieds — Post your ad free";
+const md=document.querySelector('meta[name="description"]');if(md)md.content=lang==="ar"?"منصة إعلانات مبوبة لدمشق وريف دمشق بإدارة لوبانا ماليل: عقارات، سيارات، موبايلات، أثاث، وظائف، حرفيين وخدمات. النشر مجاني وكل إعلان يُراجع قبل النشر.":lang==="tr"?"Lubana Maleel tarafından yönetilen Şam ve Şam kırsalı ilan platformu: gayrimenkul, araç, telefon, mobilya, iş, usta ve hizmetler. Yayın ücretsizdir ve her ilan yayınlanmadan önce incelenir.":"Classifieds platform for Damascus and Rif Damascus run by Lubana Maleel: real estate, cars, phones, furniture, jobs, craftsmen and services. Posting is free and every ad is reviewed before publishing.";
 document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=lang==="ar"?AR[e.dataset.i]:(I18N.en[e.dataset.i]||AR[e.dataset.i])});
-document.getElementById("q").placeholder=lang==="ar"?"ابحث…":"Search…";render()}
+document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=lang==="ar"?AR[e.dataset.i]:(I18N[lang][e.dataset.i]||AR[e.dataset.i])});
+document.getElementById("q").placeholder=lang==="ar"?"ابحث…":lang==="tr"?"Ara…":"Search…";render()}
 document.getElementById("y").textContent=new Date().getFullYear();
 buildCats();buildAreas();render();
-try{const saved=localStorage.getItem("lubana-classifieds-lang");if(saved==="en")setLang("en")}catch(e){}
+try{const saved=localStorage.getItem("lubana-classifieds-lang");if(saved==="en"||saved==="tr")setLang(saved)}catch(e){}
 </script>
 </body>
 </html>

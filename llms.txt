@@ -5,6 +5,7 @@
 ## Languages
 - Arabic (official, complete, RTL) — default
 - English (complete translation, LTR)
+- Turkish / Türkçe (complete translation, LTR)
 
 ## Categories
 - Real estate (sale/rent, shops, offices, land, farms)
