@@ -27,6 +27,9 @@ Damascus neighborhoods and Rif Damascus towns including Douma, Harasta, Arbin, J
 - Prices in USD or SYP as written by the advertiser.
 - Meet in a public safe place; inspect before paying.
 
+## Legal
+- Legal notice (Arabic official, English, Turkish): ./legal.html — publisher Lubana Maleel within Ahmad Hilal Design (micro-entrepreneur, SIRET 13217916900017, 67530 Boersch, France), hosting GitHub Pages, free classifieds intermediary (not a seller), reviewed ads, prohibited content and removal, future optional paid featured/pinned options (basic stays free), privacy (no accounts, no tracking cookies, language localStorage only, WhatsApp ad data used only to publish the ad), intellectual property, liability limits, French law.
+
 ## Contact
 - Email: contact@ahmadhilal-design.fr
 - Ads submitted via WhatsApp to Lubana Maleel.
