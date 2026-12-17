@@ -103,6 +103,19 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 .phcard{background:#fff;border:1.5px dashed var(--gold);border-radius:16px;padding:18px 12px;color:var(--mut);animation:fadeUp .55s ease both}
 .phcard b{color:var(--burg);display:block;font-size:16px}
 .phbtn{animation:pulseBtn 2.4s ease-in-out infinite}
+
+/* Daily services — 2026-12-18 */
+.daily{background:linear-gradient(160deg,#fff,#fdf6e3);border:2px solid var(--gold);border-radius:22px;padding:26px 18px;margin-top:22px;box-shadow:0 10px 28px rgba(122,26,46,.12);animation:fadeUp .6s ease both}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.dcard{background:#fff;border:1.5px solid #ead9a8;border-radius:18px;padding:18px 14px;animation:fadeUp .55s ease both}
+.dcard h3{color:var(--burg);margin:0 0 6px;font-size:19px}
+.dcard .wait{color:var(--mut);border:1.5px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+.dcard .wait b{color:var(--burg);display:block}
+.dcard a.src{display:inline-block;margin-top:8px;font-weight:700;color:#a1121f}
+.drows{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-top:10px;font-size:16px}
+.drows b{color:var(--burg);direction:ltr;text-align:end}
+.dbig{font-size:38px;font-weight:800;color:var(--burg);direction:ltr;text-align:center}
+.dnote{color:var(--mut);font-size:13px;text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5b1020">
@@ -148,6 +161,20 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 <div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
 </div>
 <button class="btn phbtn" onclick="askPharmacy()"><span data-i="pharmbtn">اسأل لوبانا عن صيدلية مناوبة عبر واتساب</span><small data-i="pharmbtns">أو أخبرنا بصيدلية مناوبة لننشرها</small></button>
+</div>
+</section>
+
+
+<section class="daily" id="daily">
+<h2 data-d="title">خدمات يومية</h2>
+<p class="sub" data-d="sub">كل ما تحتاجه كل يوم في دمشق والريف — في مكان واحد</p>
+<div class="dgrid">
+<div class="dcard"><h3 data-d="fx">💵 سعر الصرف في سوريا</h3><div class="wait"><b data-d="wait">تحديث اليوم</b><span data-d="fxw">الدولار واليورو — يُحدَّث يومياً من نشرة مصرف سورية المركزي الرسمية</span></div><a class="src" href="https://www.cb.gov.sy/fx" target="_blank" rel="noopener" data-d="fxsrc">النشرة الرسمية — مصرف سورية المركزي ↗</a></div>
+<div class="dcard"><h3 data-d="gold">🥇 سعر غرام الذهب</h3><div class="wait"><b data-d="wait">تحديث اليوم</b><span data-d="goldw">عيار 24 و21 و18 — يُحدَّث يومياً من تسعيرة الهيئة العامة لإدارة المعادن الثمينة</span></div><a class="src" href="https://liraty.com/en/gold" target="_blank" rel="noopener" data-d="goldsrc">أسعار الذهب اليوم ↗</a></div>
+<div class="dcard"><h3 data-d="prayer">🕌 مواقيت الصلاة — دمشق</h3><div id="prayerBox"><div class="wait"><b data-d="loading">جارٍ التحميل…</b></div></div><p class="dnote" data-d="prayern">تُحسب تلقائياً كل يوم لمدينة دمشق</p></div>
+<div class="dcard"><h3 data-d="weather">🌤️ الطقس — دمشق والريف</h3><div id="weatherBox"><div class="wait"><b data-d="loading">جارٍ التحميل…</b></div></div><p class="dnote" data-d="weathern">يُحدَّث تلقائياً — Open-Meteo</p></div>
+<div class="dcard"><h3 data-d="exams">🎓 نتائج الامتحانات</h3><div class="wait"><b data-d="examw1">الشهادة الثانوية والتعليم الأساسي</b><span data-d="examw2">الاستعلام الرسمي برقم الاكتتاب أو الاسم عبر وزارة التربية والتعليم فقط — لا تعتمد أي رابط آخر</span></div><a class="src" href="https://moed.gov.sy" target="_blank" rel="noopener" data-d="examsrc">موقع وزارة التربية والتعليم الرسمي ↗</a></div>
+<div class="dcard"><h3 data-d="fuel">⛽ أسعار المحروقات والغاز</h3><div class="wait"><b data-d="wait">تحديث اليوم</b><span data-d="fuelw">بنزين 90 و95، مازوت، أسطوانة غاز منزلي — تُحدَّث عند صدور نشرة رسمية جديدة</span></div><a class="src" href="https://liraty.com/en/fuel" target="_blank" rel="noopener" data-d="fuelsrc">أسعار المحروقات اليوم ↗</a></div>
 </div>
 </section>
 
@@ -304,6 +331,37 @@ window.addEventListener("appinstalled",()=>{const b=document.getElementById("ins
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>deferredPrompt=null)}
 else{const h=document.getElementById("iosHint");if(h)h.style.display="block"}}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+
+<script>
+/* Daily services — prayer (Aladhan) + weather (Open-Meteo), auto; fx/gold/fuel daily manual */
+(function(){
+const D={
+ar:{title:"خدمات يومية",sub:"كل ما تحتاجه كل يوم في دمشق والريف — في مكان واحد",fx:"💵 سعر الصرف في سوريا",wait:"تحديث اليوم",fxw:"الدولار واليورو — يُحدَّث يومياً من نشرة مصرف سورية المركزي الرسمية",fxsrc:"النشرة الرسمية — مصرف سورية المركزي ↗",gold:"🥇 سعر غرام الذهب",goldw:"عيار 24 و21 و18 — يُحدَّث يومياً من تسعيرة الهيئة العامة لإدارة المعادن الثمينة",goldsrc:"أسعار الذهب اليوم ↗",prayer:"🕌 مواقيت الصلاة — دمشق",loading:"جارٍ التحميل…",prayern:"تُحسب تلقائياً كل يوم لمدينة دمشق",weather:"🌤️ الطقس — دمشق والريف",weathern:"يُحدَّث تلقائياً — Open-Meteo",exams:"🎓 نتائج الامتحانات",examw1:"الشهادة الثانوية والتعليم الأساسي",examw2:"الاستعلام الرسمي برقم الاكتتاب أو الاسم عبر وزارة التربية والتعليم فقط — لا تعتمد أي رابط آخر",examsrc:"موقع وزارة التربية والتعليم الرسمي ↗",fuel:"⛽ أسعار المحروقات والغاز",fuelw:"بنزين 90 و95، مازوت، أسطوانة غاز منزلي — تُحدَّث عند صدور نشرة رسمية جديدة",fuelsrc:"أسعار المحروقات اليوم ↗",fail:"تعذّر التحميل الآن — جرّب بعد قليل",now:"الآن",max:"العظمى",min:"الصغرى",wind:"الرياح",kmh:"كم/س",Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء",wc:{0:"صافٍ",1:"صافٍ غالباً",2:"غائم جزئياً",3:"غائم",45:"ضباب",48:"ضباب",51:"رذاذ",53:"رذاذ",55:"رذاذ",61:"مطر خفيف",63:"مطر",65:"مطر غزير",71:"ثلج خفيف",73:"ثلج",75:"ثلج كثيف",80:"زخات مطر",81:"زخات مطر",82:"زخات غزيرة",95:"عواصف رعدية",96:"عواصف رعدية",99:"عواصف رعدية"}},
+en:{title:"Daily services",sub:"Everything you need every day in Damascus and the countryside — in one place",fx:"💵 Exchange rates in Syria",wait:"Today's update",fxw:"USD and EUR — updated daily from the Central Bank of Syria official bulletin",fxsrc:"Official bulletin — Central Bank of Syria ↗",gold:"🥇 Gold gram price",goldw:"24K, 21K and 18K — updated daily from the General Authority for Precious Metals pricing",goldsrc:"Today's gold prices ↗",prayer:"🕌 Prayer times — Damascus",loading:"Loading…",prayern:"Calculated automatically every day for Damascus",weather:"🌤️ Weather — Damascus & countryside",weathern:"Updated automatically — Open-Meteo",exams:"🎓 Exam results",examw1:"Secondary & basic education certificates",examw2:"Official enquiry by subscription number or name via the Ministry of Education only — trust no other link",examsrc:"Official Ministry of Education website ↗",fuel:"⛽ Fuel & gas prices",fuelw:"Gasoline 90 & 95, diesel, household gas cylinder — updated when a new official bulletin is issued",fuelsrc:"Today's fuel prices ↗",fail:"Could not load now — try again shortly",now:"Now",max:"High",min:"Low",wind:"Wind",kmh:"km/h",Fajr:"Fajr",Sunrise:"Sunrise",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha",wc:{0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",75:"Heavy snow",80:"Rain showers",81:"Rain showers",82:"Heavy showers",95:"Thunderstorms",96:"Thunderstorms",99:"Thunderstorms"}},
+tr:{title:"Günlük hizmetler",sub:"Şam ve kırsalında her gün ihtiyacınız olan her şey — tek yerde",fx:"💵 Suriye'de döviz kuru",wait:"Bugünün güncellemesi",fxw:"Dolar ve euro — Suriye Merkez Bankası resmi bülteninden her gün güncellenir",fxsrc:"Resmi bülten — Suriye Merkez Bankası ↗",gold:"🥇 Altın gram fiyatı",goldw:"24, 21 ve 18 ayar — Kıymetli Madenler Genel Kurumu fiyatlandırmasından her gün güncellenir",goldsrc:"Bugünün altın fiyatları ↗",prayer:"🕌 Namaz vakitleri — Şam",loading:"Yükleniyor…",prayern:"Şam için her gün otomatik hesaplanır",weather:"🌤️ Hava durumu — Şam ve kırsalı",weathern:"Otomatik güncellenir — Open-Meteo",exams:"🎓 Sınav sonuçları",examw1:"Ortaöğretim ve temel eğitim sertifikaları",examw2:"Resmi sorgulama yalnızca Eğitim Bakanlığı üzerinden kayıt numarası veya isimle yapılır — başka bağlantıya güvenmeyin",examsrc:"Eğitim Bakanlığı resmi sitesi ↗",fuel:"⛽ Yakıt ve gaz fiyatları",fuelw:"90 ve 95 benzin, dizel, ev tipi gaz tüpü — yeni resmi bülten çıktığında güncellenir",fuelsrc:"Bugünün yakıt fiyatları ↗",fail:"Şimdi yüklenemedi — biraz sonra deneyin",now:"Şimdi",max:"En yüksek",min:"En düşük",wind:"Rüzgar",kmh:"km/sa",Fajr:"İmsak",Sunrise:"Güneş",Dhuhr:"Öğle",Asr:"İkindi",Maghrib:"Akşam",Isha:"Yatsı",wc:{0:"Açık",1:"Çoğunlukla açık",2:"Parçalı bulutlu",3:"Kapalı",45:"Sis",48:"Sis",51:"Çisenti",53:"Çisenti",55:"Çisenti",61:"Hafif yağmur",63:"Yağmur",65:"Şiddetli yağmur",71:"Hafif kar",73:"Kar",75:"Yoğun kar",80:"Sağanak",81:"Sağanak",82:"Şiddetli sağanak",95:"Gök gürültülü fırtına",96:"Gök gürültülü fırtına",99:"Gök gürültülü fırtına"}},
+fr:{title:"Services quotidiens",sub:"Tout ce qu'il vous faut chaque jour à Damas et dans sa campagne — au même endroit",fx:"💵 Taux de change en Syrie",wait:"Mise à jour du jour",fxw:"Dollar et euro — mis à jour chaque jour depuis le bulletin officiel de la Banque centrale de Syrie",fxsrc:"Bulletin officiel — Banque centrale de Syrie ↗",gold:"🥇 Prix du gramme d'or",goldw:"24, 21 et 18 carats — mis à jour chaque jour depuis la tarification de l'Autorité générale des métaux précieux",goldsrc:"Prix de l'or aujourd'hui ↗",prayer:"🕌 Horaires de prière — Damas",loading:"Chargement…",prayern:"Calculés automatiquement chaque jour pour Damas",weather:"🌤️ Météo — Damas et sa campagne",weathern:"Mise à jour automatique — Open-Meteo",exams:"🎓 Résultats des examens",examw1:"Certificats secondaire et d'enseignement de base",examw2:"Consultation officielle par numéro d'inscription ou par nom via le ministère de l'Éducation uniquement — ne faites confiance à aucun autre lien",examsrc:"Site officiel du ministère de l'Éducation ↗",fuel:"⛽ Prix des carburants et du gaz",fuelw:"Essence 90 et 95, diesel, bouteille de gaz domestique — mis à jour à chaque nouveau bulletin officiel",fuelsrc:"Prix des carburants aujourd'hui ↗",fail:"Chargement impossible pour le moment — réessayez bientôt",now:"Maintenant",max:"Max",min:"Min",wind:"Vent",kmh:"km/h",Fajr:"Fajr",Sunrise:"Lever du soleil",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha",wc:{0:"Dégagé",1:"Plutôt dégagé",2:"Partiellement nuageux",3:"Couvert",45:"Brouillard",48:"Brouillard",51:"Bruine",53:"Bruine",55:"Bruine",61:"Pluie légère",63:"Pluie",65:"Forte pluie",71:"Neige légère",73:"Neige",75:"Forte neige",80:"Averses",81:"Averses",82:"Fortes averses",95:"Orages",96:"Orages",99:"Orages"}}};
+let prayer=null,weather=null;
+function cur(){const l=document.documentElement.lang;return D[l]?l:"ar"}
+function render(){
+ const t=D[cur()];
+ document.querySelectorAll("[data-d]").forEach(e=>{if(t[e.dataset.d])e.innerHTML=t[e.dataset.d]});
+ const pb=document.getElementById("prayerBox"),wb=document.getElementById("weatherBox");
+ if(prayer){pb.innerHTML='<div class="drows">'+["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(k=>"<span>"+t[k]+"</span><b>"+prayer[k]+"</b>").join("")+"</div>"}
+ else if(prayer===false){pb.innerHTML='<div class="wait"><b>'+t.fail+"</b></div>"}
+ if(weather){const c=weather.current,d=weather.daily;
+  wb.innerHTML='<div class="dbig">'+Math.round(c.temperature_2m)+'°C</div><p class="dnote">'+(t.wc[c.weather_code]||"")+" · "+t.now+"</p>"+
+  '<div class="drows"><span>'+t.max+"</span><b>"+Math.round(d.temperature_2m_max[0])+"°C</b><span>"+t.min+"</span><b>"+Math.round(d.temperature_2m_min[0])+"°C</b><span>"+t.wind+"</span><b>"+Math.round(c.wind_speed_10m)+" "+t.kmh+"</b></div>"}
+ else if(weather===false){wb.innerHTML='<div class="wait"><b>'+t.fail+"</b></div>"}
+}
+const now=new Date(),dd=String(now.getDate()).padStart(2,"0")+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+now.getFullYear();
+fetch("https://api.aladhan.com/v1/timings/"+dd+"?latitude=33.5138&longitude=36.2765&method=3")
+ .then(r=>r.json()).then(j=>{prayer=j.data.timings;render()}).catch(()=>{prayer=false;render()});
+fetch("https://api.open-meteo.com/v1/forecast?latitude=33.5138&longitude=36.2765&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FDamascus&forecast_days=1")
+ .then(r=>r.json()).then(j=>{weather=j;render()}).catch(()=>{weather=false;render()});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(render,50)));
+render();
+})();
 </script>
 </body>
 </html>
