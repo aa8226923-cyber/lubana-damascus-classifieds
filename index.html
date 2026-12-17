@@ -68,6 +68,26 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 .net a{color:#f0d98c}
 .copy{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;margin-top:14px;color:#b99}
 [dir=ltr] .rules li{margin-left:22px}
+
+/* Light animations requested by Lubana — 2026-12-17 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes pulseBtn{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 0 rgba(37,192,94,.45)}50%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 10px rgba(37,192,94,0)}}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero{background-size:180% 180%;animation:heroGlow 12s ease infinite}
+.hero h1{animation:fadeUp .8s ease both}
+.hero p{animation:fadeUp .8s .15s ease both}
+.hero .btn{animation:fadeUp .8s .3s ease both,pulseBtn 2.4s 1.2s ease-in-out infinite}
+.trustline{animation:fadeUp .8s .45s ease both}
+.cat{animation:fadeUp .55s ease both}
+.cat:nth-child(2){animation-delay:.05s}.cat:nth-child(3){animation-delay:.1s}.cat:nth-child(4){animation-delay:.15s}.cat:nth-child(5){animation-delay:.2s}.cat:nth-child(6){animation-delay:.25s}.cat:nth-child(7){animation-delay:.3s}.cat:nth-child(8){animation-delay:.35s}.cat:nth-child(9){animation-delay:.4s}.cat:nth-child(10){animation-delay:.45s}
+.cat svg{animation:floatIcon 3s ease-in-out infinite}
+.card{animation:fadeUp .55s ease both;transition:transform .2s ease,box-shadow .2s ease}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,26,46,.16)}
+.step i{animation:floatIcon 3.2s ease-in-out infinite}
+.cta .btn{animation:pulseBtn 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
