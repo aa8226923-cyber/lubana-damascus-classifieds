@@ -128,6 +128,26 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 .dbig{font-size:38px;font-weight:800;color:var(--burg);direction:ltr;text-align:center}
 .dnote{color:var(--mut);font-size:13px;text-align:center}
 
+
+/* Ramadan calendar — 2026-12-18 */
+.ramadan{background:linear-gradient(160deg,#2e0a12,#57162a 55%,#7a1a2e);border:2px solid var(--gold);color:#fdf3df}
+.ramadan h2{color:var(--gold2)}
+.ramadan .sub{color:#f3e2bd}
+.rcount{font-size:54px;font-weight:900;color:var(--gold2);text-align:center;line-height:1.1;direction:ltr}
+.rlabel{text-align:center;font-weight:700;color:#fdf3df;margin:2px 0 10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.rcard{background:rgba(255,255,255,.08);border:1.5px solid rgba(212,175,55,.55);border-radius:16px;padding:16px 12px;text-align:center;animation:fadeUp .55s ease both}
+.rcard b{display:block;font-size:26px;color:var(--gold2);direction:ltr}
+.rcard span{font-size:14px;font-weight:700}
+.rnote{color:#f3e2bd;font-size:13px;text-align:center;margin-top:14px}
+.rbtn{display:block;margin:16px auto 0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--burg);border:0;font:inherit;font-weight:900;border-radius:14px;padding:12px 22px;cursor:pointer}
+.rtwrap{overflow-x:auto;margin-top:16px;border-radius:14px}
+.rtable{width:100%;border-collapse:collapse;background:#fff;color:#333;font-size:15px;min-width:520px}
+.rtable th{background:var(--burg);color:var(--gold2);padding:10px 8px}
+.rtable td{padding:8px;border-bottom:1px solid #f0e2bd;text-align:center;direction:ltr}
+.rtable td:first-child{direction:inherit;font-weight:700;color:var(--burg)}
+.rtable tr.today td{background:#fdf0c8;font-weight:900}
+
 /* Sticky network shortcuts rail — homepage only, hides on category/area/search */
 .siterail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:20;width:168px;background:rgba(46,10,18,.96);border:1.5px solid var(--gold);border-radius:18px;padding:12px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
 .siterail h3{color:var(--gold2);font-size:13px;text-align:center;margin:0 0 10px;line-height:1.4}
@@ -234,6 +254,16 @@ button,input,select,textarea{font-family:inherit}
 </div>
 </section>
 
+
+
+<section class="daily ramadan" id="ramadan">
+<h2 data-rm="title">🌙 روزنامة رمضان — دمشق</h2>
+<p class="sub" data-rm="sub">التاريخ الهجري اليوم، العدّ التنازلي لرمضان، ومواقيت الإمساك والإفطار في دمشق</p>
+<div id="ramadanBox"><p class="rlabel" data-rm="loading">جارٍ التحميل…</p></div>
+<button class="rbtn" id="ramadanBtn" type="button" data-rm="show">📅 عرض روزنامة الشهر كاملة</button>
+<div class="rtwrap" id="ramadanTable" hidden></div>
+<p class="rnote" data-rm="note">الموعد فلكي تقديري ويخضع لرؤية الهلال والإعلان الرسمي في سوريا — المواقيت محسوبة لمدينة دمشق</p>
+</section>
 
 <section class="daily" id="airports">
 <h2 data-a="title">✈️ حركة المطارات في سوريا</h2>
@@ -491,5 +521,88 @@ applyG();
 new MutationObserver(applyG).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
+
+<script>
+/* Ramadan calendar — Aladhan API, Damascus, 4 languages */
+(function(){
+const RM={
+ar:{title:"🌙 روزنامة رمضان — دمشق",sub:"التاريخ الهجري اليوم، العدّ التنازلي لرمضان، ومواقيت الإمساك والإفطار في دمشق",loading:"جارٍ التحميل…",show:"📅 عرض روزنامة الشهر كاملة",hide:"إخفاء الروزنامة",note:"الموعد فلكي تقديري ويخضع لرؤية الهلال والإعلان الرسمي في سوريا — المواقيت محسوبة لمدينة دمشق",today:"اليوم",daysLeft:"يوماً على رمضان",start:"بداية رمضان المتوقعة",hijriYear:"رمضان",imsak:"الإمساك",fajr:"الفجر",iftar:"الإفطار — المغرب",dayOf:"اليوم من رمضان",inRamadan:"رمضان مبارك 🌙",fail:"تعذّر التحميل الآن — جرّب بعد قليل",colDay:"رمضان",colDate:"التاريخ",colImsak:"الإمساك",colFajr:"الفجر",colIftar:"الإفطار",loadingTable:"جارٍ تجهيز روزنامة الشهر…",ah:"هـ"},
+en:{title:"🌙 Ramadan calendar — Damascus",sub:"Today's Hijri date, countdown to Ramadan, and imsak & iftar times in Damascus",loading:"Loading…",show:"📅 Show the full month calendar",hide:"Hide calendar",note:"Astronomical estimate, subject to moon sighting and the official announcement in Syria — times calculated for Damascus",today:"Today",daysLeft:"days to Ramadan",start:"Expected start of Ramadan",hijriYear:"Ramadan",imsak:"Imsak",fajr:"Fajr",iftar:"Iftar — Maghrib",dayOf:"Day of Ramadan",inRamadan:"Ramadan Mubarak 🌙",fail:"Could not load now — try again shortly",colDay:"Ramadan",colDate:"Date",colImsak:"Imsak",colFajr:"Fajr",colIftar:"Iftar",loadingTable:"Preparing the month calendar…",ah:"AH"},
+tr:{title:"🌙 Ramazan takvimi — Şam",sub:"Bugünün Hicri tarihi, Ramazan'a geri sayım ve Şam'da imsak & iftar vakitleri",loading:"Yükleniyor…",show:"📅 Tüm ay takvimini göster",hide:"Takvimi gizle",note:"Astronomik tahmindir; hilal görülmesine ve Suriye'deki resmi açıklamaya bağlıdır — vakitler Şam için hesaplanır",today:"Bugün",daysLeft:"gün Ramazan'a kaldı",start:"Ramazan'ın beklenen başlangıcı",hijriYear:"Ramazan",imsak:"İmsak",fajr:"Fajr",iftar:"İftar — Akşam",dayOf:"Ramazan'ın günü",inRamadan:"Hayırlı Ramazanlar 🌙",fail:"Şimdi yüklenemedi — biraz sonra deneyin",colDay:"Ramazan",colDate:"Tarih",colImsak:"İmsak",colFajr:"Fajr",colIftar:"İftar",loadingTable:"Ay takvimi hazırlanıyor…",ah:"H"},
+fr:{title:"🌙 Calendrier du Ramadan — Damas",sub:"Date hégirienne du jour, compte à rebours du Ramadan, imsak et iftar à Damas",loading:"Chargement…",show:"📅 Afficher le calendrier du mois",hide:"Masquer le calendrier",note:"Estimation astronomique, sous réserve de l'observation du croissant et de l'annonce officielle en Syrie — horaires calculés pour Damas",today:"Aujourd'hui",daysLeft:"jours avant le Ramadan",start:"Début prévu du Ramadan",hijriYear:"Ramadan",imsak:"Imsak",fajr:"Fajr",iftar:"Iftar — Maghrib",dayOf:"Jour du Ramadan",inRamadan:"Ramadan Moubarak 🌙",fail:"Chargement impossible — réessayez bientôt",colDay:"Ramadan",colDate:"Date",colImsak:"Imsak",colFajr:"Fajr",colIftar:"Iftar",loadingTable:"Préparation du calendrier…",ah:"H"}};
+const box=document.getElementById("ramadanBox"),btn=document.getElementById("ramadanBtn"),twrap=document.getElementById("ramadanTable");
+let state=null,tableRows=null,tableOpen=false;
+function L(){const l=document.documentElement.lang;return RM[l]?l:"ar"}
+function damascusToday(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return new Date(Date.UTC(+o.year,+o.month-1,+o.day))}
+function fmt(d){return String(d.getUTCDate()).padStart(2,"0")+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+d.getUTCFullYear()}
+function parseG(s){const[a,b,c]=s.split("-").map(Number);return new Date(Date.UTC(c,b-1,a))}
+function niceDate(d){return new Intl.DateTimeFormat(L()==="ar"?"ar-SY":L(),{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}
+function clean(t){return (t||"").slice(0,5)}
+function render(){
+ const t=RM[L()];
+ document.querySelectorAll("[data-rm]").forEach(e=>{const k=e.getAttribute("data-rm");if(k==="show")e.textContent=tableOpen?t.hide:t.show;else if(t[k])e.textContent=t[k]});
+ if(!state){box.innerHTML='<p class="rlabel">'+t.loading+"</p>";return}
+ if(state.error){box.innerHTML='<p class="rlabel">'+t.fail+"</p>";return}
+ const h=state.hijri;
+ const hijriStr=h.day+" "+(L()==="ar"?h.month.ar:h.month.en)+" "+h.year+" "+t.ah;
+ if(state.inRamadan){
+  box.innerHTML='<p class="rlabel">'+t.inRamadan+"</p>"
+   +'<div class="rcount">'+h.day+'</div><p class="rlabel">'+t.dayOf+" · "+hijriStr+"</p>"
+   +'<div class="rgrid">'
+   +'<div class="rcard"><b>'+clean(state.timings.Imsak)+'</b><span>'+t.imsak+"</span></div>"
+   +'<div class="rcard"><b>'+clean(state.timings.Fajr)+'</b><span>'+t.fajr+"</span></div>"
+   +'<div class="rcard"><b>'+clean(state.timings.Maghrib)+'</b><span>'+t.iftar+"</span></div></div>";
+ }else{
+  box.innerHTML='<p class="rlabel">'+t.today+": "+hijriStr+"</p>"
+   +'<div class="rcount">'+state.daysLeft+'</div><p class="rlabel">'+t.daysLeft+"</p>"
+   +'<div class="rgrid"><div class="rcard"><b style="direction:inherit;font-size:20px">'+niceDate(state.start)+'</b><span>'+t.start+" · "+t.hijriYear+" "+state.ramadanYear+" "+t.ah+"</span></div></div>";
+ }
+ if(tableRows)renderTable();
+}
+function renderTable(){
+ const t=RM[L()];const todayStr=fmt(damascusToday());
+ let html='<table class="rtable"><thead><tr><th>'+t.colDay+"</th><th>"+t.colDate+"</th><th>"+t.colImsak+"</th><th>"+t.colFajr+"</th><th>"+t.colIftar+"</th></tr></thead><tbody>";
+ tableRows.forEach(r=>{html+='<tr'+(r.g===todayStr?' class="today"':"")+'><td>'+r.day+"</td><td>"+r.g+"</td><td>"+clean(r.imsak)+"</td><td>"+clean(r.fajr)+"</td><td>"+clean(r.maghrib)+"</td></tr>"});
+ twrap.innerHTML=html+"</tbody></table>";
+}
+async function loadTable(){
+ if(tableRows||!state||state.error)return;
+ const t=RM[L()];twrap.innerHTML='<p class="rlabel">'+t.loadingTable+"</p>";
+ const start=state.inRamadan?state.ramadanStart:state.start;
+ const days=state.monthDays||30;const rows=[];
+ try{
+  for(let i=0;i<days;i++){
+   const d=new Date(start.getTime()+i*864e5);
+   const r=await fetch("https://api.aladhan.com/v1/timings/"+fmt(d)+"?latitude=33.5138&longitude=36.2765&method=3");
+   const j=await r.json();
+   rows.push({day:i+1,g:fmt(d),imsak:j.data.timings.Imsak,fajr:j.data.timings.Fajr,maghrib:j.data.timings.Maghrib});
+  }
+  tableRows=rows;renderTable();
+ }catch(e){twrap.innerHTML='<p class="rlabel">'+RM[L()].fail+"</p>"}
+}
+btn.addEventListener("click",()=>{tableOpen=!tableOpen;twrap.hidden=!tableOpen;render();if(tableOpen)loadTable()});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(render,60)));
+(async function(){
+ try{
+  const today=damascusToday();
+  const r=await fetch("https://api.aladhan.com/v1/timings/"+fmt(today)+"?latitude=33.5138&longitude=36.2765&method=3");
+  const j=await r.json();const h=j.data.date.hijri;
+  const month=+h.month.number,year=+h.year;
+  if(month===9){
+   const start=new Date(today.getTime()-(+h.day-1)*864e5);
+   state={hijri:h,timings:j.data.timings,inRamadan:true,ramadanStart:start,monthDays:h.month.days||30,ramadanYear:year};
+  }else{
+   const ry=month<9?year:year+1;
+   const r2=await fetch("https://api.aladhan.com/v1/hToG/01-09-"+ry);
+   const j2=await r2.json();const start=parseG(j2.data.gregorian.date);
+   state={hijri:h,inRamadan:false,start:start,ramadanYear:ry,monthDays:j2.data.hijri.month.days||30,daysLeft:Math.round((start-today)/864e5)};
+  }
+ }catch(e){state={error:true}}
+ render();
+})();
+render();
+})();
+</script>
+
 </body>
 </html>
