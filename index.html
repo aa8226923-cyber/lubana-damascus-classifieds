@@ -106,6 +106,14 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 
 /* Daily services — 2026-12-18 */
 .daily{background:linear-gradient(160deg,#fff,#fdf6e3);border:2px solid var(--gold);border-radius:22px;padding:26px 18px;margin-top:22px;box-shadow:0 10px 28px rgba(122,26,46,.12);animation:fadeUp .6s ease both}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.acard{background:#fff;border:1.5px solid #ead9a8;border-radius:18px;padding:18px 14px;animation:fadeUp .55s ease both;text-align:center}
+.acard h3{color:var(--burg);margin:0 0 4px;font-size:20px}
+.acard .code{display:inline-block;background:var(--burg);color:#fff;font-weight:800;border-radius:8px;padding:2px 10px;letter-spacing:1px}
+.acard p{color:var(--mut);margin:8px 0}
+.abtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.abtns a{background:#a1121f;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 14px}
+.abtns a.alt{background:#fff;color:#a1121f;border:1.5px solid #a1121f}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
 .dcard{background:#fff;border:1.5px solid #ead9a8;border-radius:18px;padding:18px 14px;animation:fadeUp .55s ease both}
 .dcard h3{color:var(--burg);margin:0 0 6px;font-size:19px}
@@ -202,6 +210,21 @@ body.rail-collapsed .siterail a{justify-content:center;padding:6px 2px}
 <div class="dcard"><h3 data-d="exams">🎓 نتائج الامتحانات</h3><div class="wait"><b data-d="examw1">الشهادة الثانوية والتعليم الأساسي</b><span data-d="examw2">الاستعلام الرسمي برقم الاكتتاب أو الاسم عبر وزارة التربية والتعليم فقط — لا تعتمد أي رابط آخر</span></div><a class="src" href="https://moed.gov.sy" target="_blank" rel="noopener" data-d="examsrc">موقع وزارة التربية والتعليم الرسمي ↗</a></div>
 <div class="dcard"><h3 data-d="fuel">⛽ أسعار المحروقات والغاز</h3><div class="wait"><b data-d="wait">تحديث اليوم</b><span data-d="fuelw">بنزين 90 و95، مازوت، أسطوانة غاز منزلي — تُحدَّث عند صدور نشرة رسمية جديدة</span></div><a class="src" href="https://liraty.com/en/fuel" target="_blank" rel="noopener" data-d="fuelsrc">أسعار المحروقات اليوم ↗</a></div>
 </div>
+</section>
+
+
+<section class="daily" id="airports">
+<h2 data-a="title">✈️ حركة المطارات في سوريا</h2>
+<p class="sub" data-a="sub">مطار دمشق وكل مطارات سوريا — الوصول والمغادرة مباشرة</p>
+<div class="agrid">
+<div class="acard"><h3 data-a="dam">دمشق الدولي</h3><span class="code">DAM</span><p data-a="live">حركة مباشرة: وصول ومغادرة</p><div class="abtns"><a href="https://www.flightaware.com/live/airport/OSDI" target="_blank" rel="noopener" data-a="arr">🛬 الوصول</a><a class="alt" href="https://www.flightaware.com/live/airport/OSDI" target="_blank" rel="noopener" data-a="dep">🛫 المغادرة</a><a class="alt" href="https://damairport.gov.sy/" target="_blank" rel="noopener" data-a="official">الموقع الرسمي ↗</a></div></div>
+<div class="acard"><h3 data-a="alp">حلب الدولي</h3><span class="code">ALP</span><p data-a="live">حركة مباشرة: وصول ومغادرة</p><div class="abtns"><a href="https://www.flightaware.com/live/airport/OSAP" target="_blank" rel="noopener" data-a="arr">🛬 الوصول</a><a class="alt" href="https://www.flightaware.com/live/airport/OSAP" target="_blank" rel="noopener" data-a="dep">🛫 المغادرة</a></div></div>
+<div class="acard"><h3 data-a="ltk">اللاذقية الدولي</h3><span class="code">LTK</span><p data-a="live">حركة مباشرة: وصول ومغادرة</p><div class="abtns"><a href="https://www.flightaware.com/live/airport/OSLK" target="_blank" rel="noopener" data-a="arr">🛬 الوصول</a><a class="alt" href="https://www.flightaware.com/live/airport/OSLK" target="_blank" rel="noopener" data-a="dep">🛫 المغادرة</a></div></div>
+<div class="acard"><h3 data-a="kac">القامشلي</h3><span class="code">KAC</span><p data-a="live">حركة مباشرة: وصول ومغادرة</p><div class="abtns"><a href="https://www.flightaware.com/live/airport/OSKL" target="_blank" rel="noopener" data-a="arr">🛬 الوصول</a><a class="alt" href="https://www.flightaware.com/live/airport/OSKL" target="_blank" rel="noopener" data-a="dep">🛫 المغادرة</a></div></div>
+<div class="acard"><h3 data-a="dez">دير الزور</h3><span class="code">DEZ</span><p data-a="live">حركة مباشرة: وصول ومغادرة</p><div class="abtns"><a href="https://www.flightaware.com/live/airport/OSDZ" target="_blank" rel="noopener" data-a="arr">🛬 الوصول</a><a class="alt" href="https://www.flightaware.com/live/airport/OSDZ" target="_blank" rel="noopener" data-a="dep">🛫 المغادرة</a></div></div>
+<div class="acard"><h3 data-a="pms">تدمر</h3><span class="code">PMS</span><p data-a="pmsn">حركة محدودة — تابع التتبع المباشر</p><div class="abtns"><a href="https://www.flightradar24.com/data/airports/pms" target="_blank" rel="noopener" data-a="track">تتبع مباشر ↗</a></div></div>
+</div>
+<p class="dnote" data-a="note">الأوقات والحالات من خدمة التتبع المباشر FlightAware — تأكد دائماً من شركة الطيران قبل التوجه للمطار.</p>
 </section>
 
 <section>
@@ -400,6 +423,20 @@ fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerce
 function upd(){const t=R[document.documentElement.lang]||R.ar;document.querySelectorAll("[data-r]").forEach(e=>{if(t[e.dataset.r])e.textContent=t[e.dataset.r]})}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(upd,50)));
 upd();
+})();
+</script>
+
+<script>
+/* Syria airports — live tracking links, 4 languages */
+(function(){
+const A={
+ar:{title:"✈️ حركة المطارات في سوريا",sub:"مطار دمشق وكل مطارات سوريا — الوصول والمغادرة مباشرة",dam:"دمشق الدولي",alp:"حلب الدولي",ltk:"اللاذقية الدولي",kac:"القامشلي",dez:"دير الزور",pms:"تدمر",live:"حركة مباشرة: وصول ومغادرة",pmsn:"حركة محدودة — تابع التتبع المباشر",arr:"🛬 الوصول",dep:"🛫 المغادرة",official:"الموقع الرسمي ↗",track:"تتبع مباشر ↗",note:"الأوقات والحالات من خدمة التتبع المباشر FlightAware — تأكد دائماً من شركة الطيران قبل التوجه للمطار."},
+en:{title:"✈️ Airport traffic in Syria",sub:"Damascus Airport and all Syria airports — live arrivals & departures",dam:"Damascus International",alp:"Aleppo International",ltk:"Latakia International",kac:"Qamishli",dez:"Deir ez-Zor",pms:"Palmyra",live:"Live traffic: arrivals & departures",pmsn:"Limited traffic — follow live tracking",arr:"🛬 Arrivals",dep:"🛫 Departures",official:"Official website ↗",track:"Live tracking ↗",note:"Times and status from FlightAware live tracking — always confirm with your airline before heading to the airport."},
+tr:{title:"✈️ Suriye'de havalimanı trafiği",sub:"Şam Havalimanı ve tüm Suriye havalimanları — canlı varış ve kalkışlar",dam:"Şam Uluslararası",alp:"Halep Uluslararası",ltk:"Lazkiye Uluslararası",kac:"Kamışlı",dez:"Deyrizor",pms:"Palmira",live:"Canlı trafik: varış ve kalkış",pmsn:"Sınırlı trafik — canlı takibi izleyin",arr:"🛬 Varışlar",dep:"🛫 Kalkışlar",official:"Resmi site ↗",track:"Canlı takip ↗",note:"Saatler ve durum FlightAware canlı takibinden — havalimanına gitmeden önce havayolunuzdan mutlaka teyit edin."},
+fr:{title:"✈️ Trafic des aéroports en Syrie",sub:"Aéroport de Damas et tous les aéroports de Syrie — arrivées et départs en direct",dam:"Damas International",alp:"Alep International",ltk:"Lattaquié International",kac:"Qamishli",dez:"Deir ez-Zor",pms:"Palmyre",live:"Trafic en direct : arrivées et départs",pmsn:"Trafic limité — suivez le suivi en direct",arr:"🛬 Arrivées",dep:"🛫 Départs",official:"Site officiel ↗",track:"Suivi en direct ↗",note:"Horaires et statuts via le suivi en direct FlightAware — confirmez toujours auprès de votre compagnie avant de partir à l'aéroport."}};
+function applyA(){const l=document.documentElement.lang;const t=A[l]||A.ar;document.querySelectorAll("[data-a]").forEach(e=>{const k=e.getAttribute("data-a");if(t[k])e.textContent=t[k]})}
+applyA();
+new MutationObserver(applyA).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
