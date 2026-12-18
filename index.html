@@ -33,6 +33,13 @@ html[lang="ar"] .footby{letter-spacing:0;font-size:12.5px;text-transform:none}
 .microbox{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}.siret{font-size:10.5px;color:var(--gold2);letter-spacing:.4px;white-space:nowrap;direction:ltr}.footsiret{font-size:12px;color:var(--gold2);margin:4px 0 8px;direction:ltr}
 .microbadge{flex:none;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.06)}
 @media(max-width:760px){.hbar{flex-wrap:wrap}.microbox{order:3}.microbadge{font-size:11px;padding:3px 10px}}
+.shortcuts{max-width:1080px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shortcuts::-webkit-scrollbar{display:none}
+.shortcuts button{flex:none;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.65);color:#f6e8d8;border-radius:20px;padding:6px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.shortcuts button:hover,.shortcuts button:active{background:var(--gold);color:var(--burg)}
+section[id],.pharm{scroll-margin-top:150px}
+@media(max-width:760px){section[id],.pharm{scroll-margin-top:210px}.shortcuts button{font-size:13px;padding:6px 12px}}
+
 .hbar .sp{flex:1}
 .lang button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:3px 10px;cursor:pointer;font-size:12px}
 .lang button.on{background:var(--gold);color:var(--burg);border-color:var(--gold);font-weight:700}
@@ -203,7 +210,17 @@ button,input,select,textarea{font-family:inherit}
 <div class="sp"></div>
 <div class="microbox"><div class="microbadge" data-i="micro">🇫🇷 شركة فرنسية مصغرة</div><div class="siret" data-i="siret">SIRET : 132 179 169 00017</div></div>
 <div class="lang"><button class="on" data-lang="ar" onclick="setLang('ar')">عربي</button> <button data-lang="en" onclick="setLang('en')">EN</button> <button data-lang="tr" onclick="setLang('tr')">TR</button> <button data-lang="fr" onclick="setLang('fr')">FR</button></div>
-</div></header>
+</div><nav class="shortcuts" aria-label="Shortcuts">
+<button type="button" onclick="goCat('realestate')" data-i="sc1">🏠 عقارات</button>
+<button type="button" onclick="goCat('cars')" data-i="sc2">🚗 سيارات</button>
+<button type="button" onclick="goCat('services')" data-i="sc3">🛠️ مهن وخدمات</button>
+<button type="button" onclick="goSec('daily')" data-i="sc4">📅 خدمات يومية</button>
+<button type="button" onclick="goSec('pharmacy')" data-i="sc5">💊 صيدليات مناوبة</button>
+<button type="button" onclick="goSec('directories')" data-i="sc6">📖 دلائل دمشق</button>
+<button type="button" onclick="goSec('malls')" data-i="sc7">🛍️ مولات</button>
+<button type="button" onclick="goSec('airports')" data-i="sc8">✈️ مطارات</button>
+<button type="button" onclick="goSec('ramadan')" data-i="sc9">🌙 رمضان</button>
+</nav></header>
 <nav class="siterail" id="siteRail" aria-label="Ahmad Hilal Design network">
 <button class="rail-toggle" type="button" onclick="document.body.classList.toggle('rail-collapsed')" aria-label="طي / فتح">‹›</button>
 <h3 data-r="title">مواقع شبكتنا</h3>
@@ -237,7 +254,7 @@ button,input,select,textarea{font-family:inherit}
 <a class="embtn" href="tel:114"><b>114</b><span data-i="e114">المياه</span><small data-i="callnow">اضغط للاتصال</small></a>
 <a class="embtn" href="tel:133"><b>133</b><span data-i="e133">الهلال الأحمر</span><small data-i="callnow">اضغط للاتصال</small></a>
 </div>
-<div class="pharm">
+<div class="pharm" id="pharmacy">
 <h2 data-i="pharm">الصيدليات المناوبة</h2>
 <p class="sub" data-i="pharms">قائمة الصيدليات المناوبة في دمشق والريف تُحدَّث يومياً من لوبانا عبر واتساب</p>
 <div class="phgrid">
@@ -324,7 +341,7 @@ button,input,select,textarea{font-family:inherit}
 <div class="areas" id="areas"></div>
 </section>
 
-<section>
+<section id="ads">
 <h2 data-i="latest">أحدث الإعلانات</h2>
 <p class="sub" data-i="latests">هذه بطاقات «أمثلة» لتوضيح شكل الإعلان فقط، وليست إعلانات حقيقية. إعلانك ممكن يكون الأول هنا.</p>
 <div class="filters">
@@ -424,6 +441,8 @@ const fc=document.getElementById("fcat");fc.innerHTML=`<option value="">${lang==
 function buildAreas(){document.getElementById("areas").innerHTML=AREAS.map((a,i)=>`<button class="${selArea===String(i)?'on':''}" onclick="pickArea('${i}')">${areaName(i)}</button>`).join("");
 const fa=document.getElementById("farea");fa.innerHTML=`<option value="">${lang==='ar'?'كل المناطق':lang==='tr'?'Tüm bölgeler':lang==='fr'?'Toutes les zones':'All areas'}</option>`+AREAS.map((a,i)=>`<option value="${i}" ${selArea===String(i)?'selected':''}>${areaName(i)}</option>`).join("");}
 function pickCat(id){selCat=selCat===id?"":id;buildCats();render()}
+function goSec(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
+function goCat(id){if(selCat!==id)pickCat(id);goSec("ads")}
 function pickArea(a){selArea=selArea===a?"":a;buildAreas();render()}
 function render(){selCat=document.getElementById("fcat").value;selArea=document.getElementById("farea").value;
 const q=document.getElementById("q").value.trim().toLowerCase();
@@ -448,6 +467,9 @@ en:{emerg:"Emergency numbers in Syria",emergs:"Tap any number to call directly �
 I18N.en.siret="SIRET : 132 179 169 00017";I18N.en.micro="🇫🇷 French micro-enterprise";I18N.en.byline="BY LUBANA MALEEL · BY AHMAD HILAL DESIGN";I18N.en.install="📲 Install the app";I18N.en.installs="On your home screen — no app store";I18N.en.ioshint="On iPhone: tap Share ⬆ then \u201cAdd to Home Screen\u201d";
 I18N.tr.siret="SIRET : 132 179 169 00017";I18N.tr.micro="🇫🇷 Fransız mikro işletmesi";I18N.tr.byline="LUBANA MALEEL YÖNETİMİNDE · AHMAD HILAL DESIGN";I18N.tr.install="📲 Uygulamayı indir";I18N.tr.installs="Ana ekranınıza — mağazasız";I18N.tr.ioshint="iPhone'da: Paylaş ⬆ sonra \u201cAna Ekrana Ekle\u201d";
 I18N.fr.siret="SIRET : 132 179 169 00017";I18N.fr.micro="🇫🇷 Micro-entreprise française";I18N.fr.byline="PAR LUBANA MALEEL · PAR AHMAD HILAL DESIGN";I18N.fr.install="📲 Installer l'application";I18N.fr.installs="Sur votre écran d'accueil — sans boutique";I18N.fr.ioshint="Sur iPhone : touchez Partager ⬆ puis \u201cSur l'écran d'accueil\u201d";
+I18N.en.sc1="🏠 Real estate";I18N.en.sc2="🚗 Cars";I18N.en.sc3="🛠️ Craftsmen & services";I18N.en.sc4="📅 Daily services";I18N.en.sc5="💊 On-duty pharmacies";I18N.en.sc6="📖 Damascus directories";I18N.en.sc7="🛍️ Malls";I18N.en.sc8="✈️ Airports";I18N.en.sc9="🌙 Ramadan";
+I18N.tr.sc1="🏠 Gayrimenkul";I18N.tr.sc2="🚗 Araçlar";I18N.tr.sc3="🛠️ Ustalar ve hizmetler";I18N.tr.sc4="📅 Günlük hizmetler";I18N.tr.sc5="💊 Nöbetçi eczaneler";I18N.tr.sc6="📖 Şam rehberleri";I18N.tr.sc7="🛍️ AVM'ler";I18N.tr.sc8="✈️ Havalimanları";I18N.tr.sc9="🌙 Ramazan";
+I18N.fr.sc1="🏠 Immobilier";I18N.fr.sc2="🚗 Voitures";I18N.fr.sc3="🛠️ Artisans et services";I18N.fr.sc4="📅 Services quotidiens";I18N.fr.sc5="💊 Pharmacies de garde";I18N.fr.sc6="📖 Annuaires de Damas";I18N.fr.sc7="🛍️ Centres commerciaux";I18N.fr.sc8="✈️ Aéroports";I18N.fr.sc9="🌙 Ramadan";
 const AR={};document.querySelectorAll("[data-i]").forEach(e=>AR[e.dataset.i]=e.innerHTML);
 function setLang(l){lang=(l==="en"||l==="tr"||l==="fr")?l:"ar";try{localStorage.setItem("lubana-classifieds-lang",lang)}catch(e){}
 document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
