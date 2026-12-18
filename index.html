@@ -116,6 +116,20 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 .drows b{color:var(--burg);direction:ltr;text-align:end}
 .dbig{font-size:38px;font-weight:800;color:var(--burg);direction:ltr;text-align:center}
 .dnote{color:var(--mut);font-size:13px;text-align:center}
+
+/* Sticky network shortcuts rail — homepage only, hides on category/area/search */
+.siterail{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:20;width:168px;background:rgba(46,10,18,.96);border:1.5px solid var(--gold);border-radius:18px;padding:12px 10px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}
+.siterail h3{color:var(--gold2);font-size:13px;text-align:center;margin:0 0 10px;line-height:1.4}
+.siterail a{display:flex;align-items:center;gap:9px;color:#fdf3df;padding:7px 8px;border-radius:12px;font-size:13px;font-weight:700;line-height:1.35}
+.siterail a:hover{background:rgba(212,175,55,.18);color:#fff}
+.siterail .ric{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--burg);font-size:12px;font-weight:900;direction:ltr}
+.rail-toggle{position:absolute;top:-14px;inset-inline-end:-10px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);background:var(--burg);color:var(--gold2);cursor:pointer;font-weight:900;line-height:1}
+body.rail-hidden .siterail{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(-130%)}
+body.rail-collapsed .siterail{width:58px;padding:12px 8px}
+body.rail-collapsed .siterail h3,body.rail-collapsed .siterail .rlab{display:none}
+body.rail-collapsed .siterail a{justify-content:center;padding:6px 2px}
+@media(max-width:1240px){.siterail{width:60px;padding:12px 8px}.siterail h3,.siterail .rlab{display:none}.siterail a{justify-content:center;padding:6px 2px}}
+@media(max-width:640px){.siterail{left:6px;width:50px;padding:10px 5px;border-radius:16px}.siterail .ric{width:32px;height:32px;font-size:11px}.siterail a{padding:5px 1px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5b1020">
@@ -131,6 +145,18 @@ footer h3{color:var(--gold2);margin-bottom:8px}
 <div class="sp"></div>
 <div class="lang"><button class="on" data-lang="ar" onclick="setLang('ar')">عربي</button> <button data-lang="en" onclick="setLang('en')">EN</button> <button data-lang="tr" onclick="setLang('tr')">TR</button> <button data-lang="fr" onclick="setLang('fr')">FR</button></div>
 </div></header>
+<nav class="siterail" id="siteRail" aria-label="Ahmad Hilal Design network">
+<button class="rail-toggle" type="button" onclick="document.body.classList.toggle('rail-collapsed')" aria-label="طي / فتح">‹›</button>
+<h3 data-r="title">مواقع شبكتنا</h3>
+<a href="https://www.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Ahmad Hilal Design"><span class="ric">AH</span><span class="rlab" data-r="main">التصميم الرئيسي</span></a>
+<a href="https://guide.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="AVENIR Guide"><span class="ric">G</span><span class="rlab" data-r="guide">دليل المحلات</span></a>
+<a href="https://logo.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="LOGOMAKER"><span class="ric">L</span><span class="rlab" data-r="logo">صانع الشعارات</span></a>
+<a href="https://cv.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="AVENIR CV"><span class="ric">CV</span><span class="rlab" data-r="cv">السيرة الذاتية</span></a>
+<a href="https://voyages.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="AVENIR Voyages"><span class="ric">✈</span><span class="rlab" data-r="voyages">مقارنة الرحلات</span></a>
+<a href="https://lubana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Lubana Maleel Invitations"><span class="ric">LM</span><span class="rlab" data-r="lubana">دعوات لوبانا</span></a>
+<a href="https://farah.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Farah Ahmad Hilal Certificates"><span class="ric">F</span><span class="rlab" data-r="farah">شهادات فرح</span></a>
+</nav>
+
 
 <div class="hero">
 <h1 data-i="h1">بيع واشتري في دمشق والريف<br><em>وانشر إعلانك مجاناً</em></h1>
@@ -295,7 +321,7 @@ const list=ADS.filter(a=>(!selCat||a[0]===selCat)&&(!selArea||String(a[5])===sel
 document.getElementById("cards").innerHTML=list.map((a,i)=>
 `<article class="card"><div class="ph" style="background:${GRAD[i%GRAD.length]}"><span class="badge">${lang==='ar'?'مثال':lang==='tr'?'Örnek':lang==='fr'?'Exemple':'Example'}</span>${catName(a[0])}</div>
 <div class="bd"><h3>${lang==='fr'?FR_ADS[ADS.indexOf(a)]:a[L[lang]]}</h3><div class="price">${a[4]==='free'?(lang==='ar'?'مجاني':lang==='tr'?'Ücretsiz':lang==='fr'?'Gratuit':'Free'):a[4]}</div><div class="meta">${areaName(a[5])} · ${catName(a[0])}</div></div></article>`).join("");
-document.getElementById("empty").style.display=list.length?"none":"block";buildCats();buildAreas();}
+document.getElementById("empty").style.display=list.length?"none":"block";document.body.classList.toggle("rail-hidden",!!(selCat||selArea||q));buildCats();buildAreas();}
 function submitAd(){const n=CONFIG.whatsappParts.join("");
 const text=(lang==="ar"?['مرحباً لوبانا، بدي انشر إعلان مجاناً:', 'العنوان:', 'القسم:', 'السعر:', 'المنطقة:', 'رقم التواصل:', '(سأرسل الصور هنا)']:lang==="tr"?['Merhaba Lubana, ücretsiz bir ilan yayınlamak istiyorum:', 'Başlık:', 'Kategori:', 'Fiyat:', 'Bölge:', 'İletişim numarası:', '(Fotoğrafları buradan göndereceğim)']:lang==="fr"?['Bonjour Lubana, je souhaite publier une annonce gratuite :', 'Titre :', 'Catégorie :', 'Prix :', 'Zone :', 'Numéro de contact :', "(J'enverrai les photos ici)"]:['Hello Lubana, I would like to post a free ad:', 'Title:', 'Category:', 'Price:', 'Area:', 'Contact number:', '(I will send the photos here)']).join("\n");
 const msg=encodeURIComponent(text);
@@ -361,6 +387,19 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=33.5138&longitude=36.2765
  .then(r=>r.json()).then(j=>{weather=j;render()}).catch(()=>{weather=false;render()});
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(render,50)));
 render();
+})();
+</script>
+
+<script>
+/* Site rail labels follow page language */
+(function(){
+const R={ar:{title:"مواقع شبكتنا",main:"التصميم الرئيسي",guide:"دليل المحلات",logo:"صانع الشعارات",cv:"السيرة الذاتية",voyages:"مقارنة الرحلات",lubana:"دعوات لوبانا",farah:"شهادات فرح"},
+en:{title:"Our network",main:"Main design site",guide:"Shop guide",logo:"Logo maker",cv:"CV maker",voyages:"Travel comparison",lubana:"Lubana invitations",farah:"Farah certificates"},
+tr:{title:"Ağımız",main:"Ana tasarım sitesi",guide:"Mağaza rehberi",logo:"Logo yapıcı",cv:"CV yapıcı",voyages:"Seyahat karşılaştırma",lubana:"Lubana davetiyeleri",farah:"Farah sertifikaları"},
+fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerces",logo:"Créateur de logos",cv:"Créateur de CV",voyages:"Comparateur voyages",lubana:"Invitations Lubana",farah:"Certificats Farah"}};
+function upd(){const t=R[document.documentElement.lang]||R.ar;document.querySelectorAll("[data-r]").forEach(e=>{if(t[e.dataset.r])e.textContent=t[e.dataset.r]})}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(upd,50)));
+upd();
 })();
 </script>
 </body>
