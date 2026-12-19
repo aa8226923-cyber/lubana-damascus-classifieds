@@ -235,6 +235,7 @@ button,input,select,textarea{font-family:inherit}
 <a href="https://voyages.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="AVENIR Voyages"><span class="ric">✈</span><span class="rlab" data-r="voyages">مقارنة الرحلات</span></a>
 <a href="https://lubana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Lubana Maleel Invitations"><span class="ric">LM</span><span class="rlab" data-r="lubana">دعوات لوبانا</span></a>
 <a href="https://farah.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Farah Ahmad Hilal Certificates"><span class="ric">F</span><span class="rlab" data-r="farah">شهادات فرح</span></a>
+<a href="https://jana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Atelier Jana Hilal"><span class="ric">J</span><span class="rlab" data-r="jana">مرسم جنى</span></a>
 </nav>
 
 
@@ -455,6 +456,7 @@ button,input,select,textarea{font-family:inherit}
 <a href="https://voyages.ahmadhilal-design.fr/">AVENIR Voyages</a>
 <a href="https://lubana.ahmadhilal-design.fr/">Lubana Maleel Invitations</a>
 <a href="https://farah.ahmadhilal-design.fr/">Farah Ahmad Hilal Certificates</a>
+<a href="https://jana.ahmadhilal-design.fr/">Atelier Jana Hilal</a>
 </div>
 <div class="copy">© <span id="y"></span> Lubana Maleel — Ahmad Hilal Design · <span data-i="rights">جميع الحقوق محفوظة — يُمنع النسخ أو التقليد التجاري دون إذن خطي</span> · <a href="./legal.html" data-i="legal" style="color:#f0d98c">الصفحة القانونية</a></div>
 </div></footer>
@@ -601,10 +603,10 @@ render();
 <script>
 /* Site rail labels follow page language */
 (function(){
-const R={ar:{title:"مواقع شبكتنا",main:"التصميم الرئيسي",guide:"دليل المحلات",logo:"صانع الشعارات",cv:"السيرة الذاتية",voyages:"مقارنة الرحلات",lubana:"دعوات لوبانا",farah:"شهادات فرح"},
-en:{title:"Our network",main:"Main design site",guide:"Shop guide",logo:"Logo maker",cv:"CV maker",voyages:"Travel comparison",lubana:"Lubana invitations",farah:"Farah certificates"},
-tr:{title:"Ağımız",main:"Ana tasarım sitesi",guide:"Mağaza rehberi",logo:"Logo yapıcı",cv:"CV yapıcı",voyages:"Seyahat karşılaştırma",lubana:"Lubana davetiyeleri",farah:"Farah sertifikaları"},
-fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerces",logo:"Créateur de logos",cv:"Créateur de CV",voyages:"Comparateur voyages",lubana:"Invitations Lubana",farah:"Certificats Farah"}};
+const R={ar:{title:"مواقع شبكتنا",main:"التصميم الرئيسي",guide:"دليل المحلات",logo:"صانع الشعارات",cv:"السيرة الذاتية",voyages:"مقارنة الرحلات",lubana:"دعوات لوبانا",farah:"شهادات فرح",jana:"مرسم جنى"},
+en:{title:"Our network",main:"Main design site",guide:"Shop guide",logo:"Logo maker",cv:"CV maker",voyages:"Travel comparison",lubana:"Lubana invitations",farah:"Farah certificates",jana:"Jana atelier"},
+tr:{title:"Ağımız",main:"Ana tasarım sitesi",guide:"Mağaza rehberi",logo:"Logo yapıcı",cv:"CV yapıcı",voyages:"Seyahat karşılaştırma",lubana:"Lubana davetiyeleri",farah:"Farah sertifikaları",jana:"Jana atölyesi"},
+fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerces",logo:"Créateur de logos",cv:"Créateur de CV",voyages:"Comparateur voyages",lubana:"Invitations Lubana",farah:"Certificats Farah",jana:"Atelier Jana"}};
 function upd(){const t=R[document.documentElement.lang]||R.ar;document.querySelectorAll("[data-r]").forEach(e=>{if(t[e.dataset.r])e.textContent=t[e.dataset.r]})}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(upd,50)));
 upd();
