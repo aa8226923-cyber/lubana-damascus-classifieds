@@ -202,7 +202,16 @@ button,input,select,textarea{font-family:inherit}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إعلانات دمشق">
-</head>
+<!--AH-HERO-VIDEO-CSS--><style>
+.hero{position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(70,12,26,.78) 0%,rgba(91,16,32,.62) 55%,rgba(138,90,23,.55) 130%)}
+.hero>*:not(.hero-video):not(.hero-shade):not(.hero-pause){position:relative;z-index:2}
+.hero-pause{position:absolute;z-index:3;bottom:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(46,10,18,.75);color:var(--gold2);cursor:pointer;font-size:14px;line-height:1}
+body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
+@media(max-width:640px){.hero{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+</style><!--/AH-HERO-VIDEO-CSS--></head>
 <body>
 <header><div class="wrap hbar">
 <div class="logobox"><div class="logo"><img src="logo.webp" alt="Ahmad Hilal Design"></div><div class="frc" data-i="frc">🇫🇷 شركة فرنسية</div></div>
@@ -239,7 +248,7 @@ button,input,select,textarea{font-family:inherit}
 </nav>
 
 
-<div class="hero">
+<div class="hero"><!--AH-HERO-VIDEO--><video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video><div class="hero-shade" aria-hidden="true"></div><button class="hero-pause" id="heroPause" type="button" aria-label="إيقاف الفيديو">❚❚</button><!--/AH-HERO-VIDEO-->
 <h1 data-i="h1">بيع واشتري في دمشق والريف<br><em>وانشر إعلانك مجاناً</em></h1>
 <p data-i="hp">عقارات، سيارات، موبايلات، أثاث، وظائف وحرفيين — منصة محلية بإدارة لوبانا ماليل، وكل إعلان يمر عندنا قبل النشر حتى يكون موثوقاً وبلا إعلانات وهمية.</p>
 <button class="btn" onclick="submitAd()"><span data-i="cta">انشر إعلانك مجاناً عبر واتساب</span><small data-i="ctas">ابعث صورة + عنوان + سعر + منطقة</small></button>
@@ -763,5 +772,13 @@ document.querySelectorAll('.lang button').forEach(function(b){b.type='button';b.
 apply();
 })();
 </script>
-</body>
+<!--AH-HERO-VIDEO-JS--><script>
+(function(){var v=document.getElementById('heroVideo'),b=document.getElementById('heroPause');if(!v||!b)return;
+var L={ar:['إيقاف الفيديو','تشغيل الفيديو'],en:['Pause video','Play video'],fr:['Mettre la vidéo en pause','Lire la vidéo'],tr:['Videoyu duraklat','Videoyu oynat']};
+function lab(){var l=(document.documentElement.lang||'ar').slice(0,2);if(!L[l])l='ar';b.setAttribute('aria-label',v.paused?L[l][1]:L[l][0]);b.textContent=v.paused?'▶':'❚❚';}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}setTimeout(lab,50);});
+v.addEventListener('play',lab);v.addEventListener('pause',lab);
+new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab();})();
+</script><!--/AH-HERO-VIDEO-JS--></body>
 </html>
