@@ -245,7 +245,7 @@ body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
 <a href="https://voyages.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="AVENIR Voyages"><span class="ric">✈</span><span class="rlab" data-r="voyages">مقارنة الرحلات</span></a>
 <a href="https://lubana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Lubana Maleel Invitations"><span class="ric">LM</span><span class="rlab" data-r="lubana">دعوات لوبانا</span></a>
 <a href="https://farah.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Farah Ahmad Hilal Certificates"><span class="ric">F</span><span class="rlab" data-r="farah">شهادات فرح</span></a>
-<a href="https://jana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Atelier Jana Hilal"><span class="ric">J</span><span class="rlab" data-r="jana">مرسم جنى</span></a> <a href="https://saudi.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Saudi Services Guide"><span class="ric">S</span><span class="rlab" data-r="saudi">دليل السعودية</span></a>
+<a href="https://damascus.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Lubana Maleel | Damascus &amp; Countryside Classifieds" class="on" aria-current="page"><span class="ric">D</span><span class="rlab" data-r="damascus">إعلانات دمشق</span></a> <a href="https://jana.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Atelier Jana Hilal"><span class="ric">J</span><span class="rlab" data-r="jana">مرسم جنى</span></a> <a href="https://saudi.ahmadhilal-design.fr/" target="_blank" rel="noopener" title="Saudi Services Guide"><span class="ric">S</span><span class="rlab" data-r="saudi">دليل السعودية</span></a>
 </nav>
 
 
@@ -614,10 +614,10 @@ render();
 <script>
 /* Site rail labels follow page language */
 (function(){
-const R={ar:{title:"مواقع شبكتنا",main:"التصميم الرئيسي",guide:"دليل المحلات",logo:"صانع الشعارات",cv:"السيرة الذاتية",voyages:"مقارنة الرحلات",lubana:"دعوات لوبانا",farah:"شهادات فرح",jana:"مرسم جنى",saudi:"دليل السعودية"},
-en:{title:"Our network",main:"Main design site",guide:"Shop guide",logo:"Logo maker",cv:"CV maker",voyages:"Travel comparison",lubana:"Lubana invitations",farah:"Farah certificates",jana:"Jana atelier",saudi:"Saudi guide"},
-tr:{title:"Ağımız",main:"Ana tasarım sitesi",guide:"Mağaza rehberi",logo:"Logo yapıcı",cv:"CV yapıcı",voyages:"Seyahat karşılaştırma",lubana:"Lubana davetiyeleri",farah:"Farah sertifikaları",jana:"Jana atölyesi",saudi:"Suudi rehberi"},
-fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerces",logo:"Créateur de logos",cv:"Créateur de CV",voyages:"Comparateur voyages",lubana:"Invitations Lubana",farah:"Certificats Farah",jana:"Atelier Jana",saudi:"Guide saoudien"}};
+const R={ar:{title:"مواقع شبكتنا",main:"التصميم الرئيسي",guide:"دليل المحلات",logo:"صانع الشعارات",cv:"السيرة الذاتية",voyages:"مقارنة الرحلات",lubana:"دعوات لوبانا",farah:"شهادات فرح",damascus:"إعلانات دمشق",jana:"مرسم جنى",saudi:"دليل السعودية"},
+en:{title:"Our network",main:"Main design site",guide:"Shop guide",logo:"Logo maker",cv:"CV maker",voyages:"Travel comparison",lubana:"Lubana invitations",farah:"Farah certificates",damascus:"Damascus classifieds",jana:"Jana atelier",saudi:"Saudi guide"},
+tr:{title:"Ağımız",main:"Ana tasarım sitesi",guide:"Mağaza rehberi",logo:"Logo yapıcı",cv:"CV yapıcı",voyages:"Seyahat karşılaştırma",lubana:"Lubana davetiyeleri",farah:"Farah sertifikaları",damascus:"Şam ilanları",jana:"Jana atölyesi",saudi:"Suudi rehberi"},
+fr:{title:"Notre réseau",main:"Site design principal",guide:"Guide des commerces",logo:"Créateur de logos",cv:"Créateur de CV",voyages:"Comparateur voyages",lubana:"Invitations Lubana",farah:"Certificats Farah",damascus:"Annonces de Damas",jana:"Atelier Jana",saudi:"Guide saoudien"}};
 function upd(){const t=R[document.documentElement.lang]||R.ar;document.querySelectorAll("[data-r]").forEach(e=>{if(t[e.dataset.r])e.textContent=t[e.dataset.r]})}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(upd,50)));
 upd();
@@ -781,5 +781,43 @@ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.
 b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}setTimeout(lab,50);});
 v.addEventListener('play',lab);v.addEventListener('pause',lab);
 new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab();})();
-</script><!--/AH-HERO-VIDEO-JS--></body>
+</script><!--/AH-HERO-VIDEO-JS-->
+<!-- Ahmad Hilal Design — mobile side-rail fix (additive, 2026-12-20) -->
+<style id="ahd-rail-mobile-fix">
+
+.siterail a.on{background:rgba(212,175,55,.32);color:#fff;box-shadow:inset 0 0 0 1px #d4af37}
+.siterail a.on .ric{background:#5b1020;color:#f0d98c;box-shadow:inset 0 0 0 1.5px #f0d98c}
+
+.ahd-rail-fab{display:none}
+@media(max-width:768px){
+  body.rail-hidden .siterail{opacity:0!important;pointer-events:none!important}body.rail-hidden .ahd-rail-fab{display:none!important}
+  .siterail{opacity:0!important;pointer-events:none!important;transform:translateY(-50%) translateX(-135%)!important;transition:opacity .25s ease,transform .25s ease!important;z-index:9998!important;max-height:92dvh;overflow-y:auto}
+  body.ahd-rail-open .siterail{opacity:1!important;pointer-events:auto!important;transform:translateY(-50%) translateX(0)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+
+  body.ahd-rail-open .siterail{width:196px!important;padding:14px 10px!important}
+  body.ahd-rail-open .siterail h3{display:block!important}
+  body.ahd-rail-open .siterail .rlab{display:inline!important}
+  body.ahd-rail-open .siterail a{justify-content:flex-start!important;padding:7px 8px!important}
+  body.ahd-rail-open .siterail .rail-toggle{display:grid!important;place-items:center}
+
+  .ahd-rail-fab{display:grid;place-items:center;position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:9998;width:42px;height:42px;border-radius:50%;border:2px solid #d4af37;background:#5b1020;color:#f0d98c;font-size:20px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:0;-webkit-tap-highlight-color:transparent}
+  body.ahd-rail-open .ahd-rail-fab{left:auto;right:10px;top:76px;transform:none}
+}
+</style>
+<button class="ahd-rail-fab" type="button" aria-label="Ahmad Hilal Design network" aria-expanded="false" title="Ahmad Hilal Design">&#8250;</button>
+<script>
+(function(){var fab=document.querySelector('.ahd-rail-fab');if(!fab)return;
+var rail=document.querySelector('.siterail');if(rail&&!rail.id)rail.id='siteRail';if(rail)fab.setAttribute('aria-controls',rail.id);
+function set(open){document.body.classList.toggle('ahd-rail-open',open);fab.setAttribute('aria-expanded',open?'true':'false');fab.innerHTML=open?'\u00d7':'\u203a';}
+fab.addEventListener('click',function(e){e.stopPropagation();set(!document.body.classList.contains('ahd-rail-open'));});
+document.addEventListener('click',function(e){if(!document.body.classList.contains('ahd-rail-open'))return;
+ if(window.innerWidth>768)return;
+ var t=e.target.closest?e.target.closest('.rail-toggle'):null;
+ if(t){e.preventDefault();e.stopPropagation();set(false);return;}
+ if(rail&&!rail.contains(e.target)&&e.target!==fab)set(false);},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>768)set(false);});
+})();
+</script>
+</body>
 </html>
