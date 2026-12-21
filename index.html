@@ -575,8 +575,49 @@ try{const saved=localStorage.getItem("lubana-classifieds-lang");if(saved==="en"|
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
 window.addEventListener("appinstalled",()=>{const b=document.getElementById("installBtn");if(b)b.style.display="none"});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>deferredPrompt=null)}
-else{const h=document.getElementById("iosHint");if(h)h.style.display="block"}}
+function installApp(){
+var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+if(!standalone&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>deferredPrompt=null);return}
+var l=(document.documentElement.lang||"ar").slice(0,2);
+var T={
+ar:{dir:"rtl",title:"تنزيل التطبيق على آيفون",installed:"✅ التطبيق مثبت على جهازك",intro:"آبل ما بتسمح بالتنزيل التلقائي، بس الإضافة سريعة بهالخطوات:",s1:"إذا فاتح من داخل فيسبوك أو كروم: انسخ الرابط وافتحه بمتصفح Safari أولاً.",copy:"📋 انسخ الرابط",copied:"✅ تم النسخ! الصقه في Safari",s2:"اضغط زر المشاركة (المربع مع السهم) أسفل شاشة Safari.",s3:"اختر «إضافة إلى الشاشة الرئيسية».",s4:"اضغط «إضافة» — وخلص، صار التطبيق على شاشتك.",close:"إغلاق"},
+en:{dir:"ltr",title:"Install the app on iPhone",installed:"✅ The app is installed on your device",intro:"Apple does not allow automatic installation, but adding it is quick:",s1:"If you opened this inside Facebook or Chrome: copy the link and open it in Safari first.",copy:"📋 Copy link",copied:"✅ Copied! Paste it in Safari",s2:"Tap the Share button (square with an arrow) at the bottom of Safari.",s3:"Choose “Add to Home Screen”.",s4:"Tap “Add” — done, the app is on your home screen.",close:"Close"},
+fr:{dir:"ltr",title:"Installer l’application sur iPhone",installed:"✅ L’application est installée sur votre appareil",intro:"Apple n’autorise pas l’installation automatique, mais l’ajout est rapide :",s1:"Si vous avez ouvert ceci dans Facebook ou Chrome : copiez le lien et ouvrez-le d’abord dans Safari.",copy:"📋 Copier le lien",copied:"✅ Copié ! Collez-le dans Safari",s2:"Touchez le bouton Partager (carré avec une flèche) en bas de Safari.",s3:"Choisissez « Sur l’écran d’accueil ».",s4:"Touchez « Ajouter » — c’est fait, l’application est sur votre écran.",close:"Fermer"},
+tr:{dir:"ltr",title:"Uygulamayı iPhone’a yükle",installed:"✅ Uygulama cihazınızda yüklü",intro:"Apple otomatik yüklemeye izin vermiyor ama eklemek çok hızlı:",s1:"Bunu Facebook veya Chrome içinde açtıysanız: bağlantıyı kopyalayıp önce Safari’de açın.",copy:"📋 Bağlantıyı kopyala",copied:"✅ Kopyalandı! Safari’ye yapıştırın",s2:"Safari’nin altındaki Paylaş düğmesine (oklu kare) dokunun.",s3:"«Ana Ekrana Ekle» seçeneğini seçin.",s4:"«Ekle»ye dokunun — tamam, uygulama ana ekranınızda.",close:"Kapat"}};
+var t=T[l]||T.ar;
+var oldM=document.getElementById("iosInstallModal");if(oldM)oldM.remove();
+var shareSvg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+var m=document.createElement("div");m.id="iosInstallModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.dir=t.dir;
+m.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(20,2,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box";
+var body=standalone
+?'<p style="font-size:19px;font-weight:700;text-align:center;margin:14px 0 6px">'+t.installed+'</p>'
+:'<p style="margin:0 0 14px;color:#f6e8d8">'+t.intro+'</p>'
++'<ol style="margin:0;padding-'+(t.dir==="rtl"?"right":"left")+':22px;line-height:1.65;font-size:16px">'
++'<li style="margin-bottom:12px">'+t.s1+'<br><button type="button" id="iosCopyLink" style="margin-top:8px;padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(180deg,#d4af37,#a87f1f);color:#5b1020;font-weight:800;font-size:15px;cursor:pointer">'+t.copy+'</button></li>'
++'<li style="margin-bottom:12px">'+t.s2+' '+shareSvg+'</li>'
++'<li style="margin-bottom:12px">'+t.s3+'</li>'
++'<li>'+t.s4+'</li></ol>';
+m.innerHTML='<div style="background:linear-gradient(180deg,#6d1629,#4a0c1a);color:#fff8ec;border:2px solid #d4af37;border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 18px 60px rgba(0,0,0,.55);font-family:inherit;box-sizing:border-box;position:relative">'
++'<button type="button" id="iosInstallClose" aria-label="'+t.close+'" style="position:absolute;top:10px;'+(t.dir==="rtl"?"left":"right")+':12px;background:transparent;border:0;color:#d4af37;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px">×</button>'
++'<h2 style="margin:0 0 12px;font-size:21px;color:#f3d27a;text-align:center;padding:0 28px">📲 '+t.title+'</h2>'
++body
++'<button type="button" id="iosInstallOk" style="display:block;width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:linear-gradient(180deg,#d4af37,#a87f1f);color:#5b1020;font-weight:800;font-size:16px;cursor:pointer">'+t.close+'</button></div>';
+document.body.appendChild(m);
+function closeModal(){m.remove();document.removeEventListener("keydown",onKey)}
+function onKey(e){if(e.key==="Escape")closeModal()}
+document.addEventListener("keydown",onKey);
+m.addEventListener("click",function(e){if(e.target===m)closeModal()});
+document.getElementById("iosInstallClose").addEventListener("click",closeModal);
+document.getElementById("iosInstallOk").addEventListener("click",closeModal);
+var cb=document.getElementById("iosCopyLink");
+if(cb)cb.addEventListener("click",function(){
+var url="https://damascus.ahmadhilal-design.fr/";
+function done(){cb.textContent=t.copied}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){fallback()})}
+else fallback();
+function fallback(){var ta=document.createElement("textarea");ta.value=url;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}ta.remove()}
+});
+}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:'none'}).catch(()=>{}))}
 </script>
 
