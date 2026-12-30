@@ -270,6 +270,9 @@ body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
 <div style="margin-top:16px"><button id="installBtn" class="btn" style="background:linear-gradient(180deg,#d4af37,#a87f1f);color:#5b1020" onclick="installApp()"><span data-i="install">📲 نزّل التطبيق</span><small data-i="installs">على شاشة موبايلك — بلا متجر تطبيقات</small></button><div id="iosHint" style="display:none;margin-top:10px;color:#f6e8d8;font-size:14px" data-i="ioshint">على آيفون: اضغط زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»</div></div></div>
 
 <main class="wrap">
+<section style="padding-top:18px">
+<a class="featured" href="mazen-zreik.html"><video autoplay muted loop playsinline poster="mazen-poster.jpg" src="mazen-hero.mp4"></video><div class="fin"><img class="flogo" src="mazen-logo.webp" alt="فريق مركز مازن زريق للصيانة"><h3>مركز مازن زريق للصيانة</h3><p>فريق مختصين لصيانة البرادات والمكيفات والغسالات والجلايات وغرف التبريد — دمشق، مشروع دمر</p><span class="fopen">مفتوح دائماً</span><br><span class="fcta">ادخل وشوف المركز ←</span></div></a>
+</section>
 <section class="emerg" id="emergency">
 <h2 data-i="emerg">أرقام الطوارئ في سوريا</h2>
 <p class="sub" data-i="emergs">اضغط على أي رقم للاتصال مباشرة — احفظ هالصفحة عندك للطوارئ</p>
@@ -533,8 +536,7 @@ function pickArea(a){selArea=selArea===a?"":a;buildAreas();render()}
 function render(){selCat=document.getElementById("fcat").value;selArea=document.getElementById("farea").value;
 const q=document.getElementById("q").value.trim().toLowerCase();
 const list=ADS.filter(a=>(!selCat||a[0]===selCat)&&(!selArea||String(a[5])===selArea)&&(!q||a[1].toLowerCase().includes(q)||a[2].toLowerCase().includes(q)||a[3].toLowerCase().includes(q)||AREAS[a[5]][0].includes(q)||AREAS[a[5]][1].toLowerCase().includes(q)||AREAS[a[5]][2].toLowerCase().includes(q)||FR_ADS[ADS.indexOf(a)].toLowerCase().includes(q)||FR_AREAS[a[5]].toLowerCase().includes(q)));
-const FEAT=(!selCat&&!selArea&&!q)?`<a class="featured" href="mazen-zreik.html"><video autoplay muted loop playsinline poster="mazen-poster.jpg" src="mazen-hero.mp4"></video><div class="fin"><img class="flogo" src="mazen-logo.webp" alt="فريق مركز مازن زريق للصيانة"><h3>مركز مازن زريق للصيانة</h3><p>فريق مختصين لصيانة البرادات والمكيفات والغسالات والجلايات وغرف التبريد — دمشق، مشروع دمر</p><span class="fopen">مفتوح دائماً</span><br><span class="fcta">ادخل وشوف المركز ←</span></div></a>`:"";
-document.getElementById("cards").innerHTML=FEAT+list.map((a,i)=>
+document.getElementById("cards").innerHTML=list.map((a,i)=>
 `<article class="card"><div class="ph" style="background:${GRAD[i%GRAD.length]}">${a[1].startsWith('مثال')?`<span class="badge">${lang==='ar'?'مثال':lang==='tr'?'Örnek':lang==='fr'?'Exemple':'Example'}</span>`:''}${catName(a[0])}</div>
 <div class="bd"><h3>${lang==='fr'?FR_ADS[ADS.indexOf(a)]:a[L[lang]]}</h3><div class="price">${a[4]==='free'?(lang==='ar'?'مجاني':lang==='tr'?'Ücretsiz':lang==='fr'?'Gratuit':'Free'):a[4]}</div><div class="meta">${areaName(a[5])} · ${catName(a[0])}</div></div></article>`).join("");
 document.getElementById("empty").style.display=list.length?"none":"block";document.body.classList.toggle("rail-hidden",!!(selCat||selArea||q));buildCats();buildAreas();}
