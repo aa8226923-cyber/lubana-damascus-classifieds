@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="notranslate" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <title>مركز مازن زريق للصيانة — دمشق، مشروع دمر | إعلانات دمشق والريف</title>
 <meta name="description" content="مركز مازن زريق للصيانة في دمشق، مشروع دمر: فريق مختصين لصيانة البرادات والمكيفات والغسالات والجلايات وغرف التبريد، قطع أصلية وخدمة سريعة، مفتوح دائماً.">
 <style>
@@ -134,7 +135,7 @@ tr:{back:"Dizine dön",brand:"Şam ve Kırsalı İlanları",brandsub:"Ahmad Hila
 fr:{back:"Retour à l'annuaire",brand:"Petites annonces de Damas et sa campagne",brandsub:"Par Ahmad Hilal Design — entreprise française",cat:"Artisans et services — une équipe de maintenance spécialisée",name:"Centre Mazen Zreik — Maintenance",tagline:"Réparation d'électroménager — Damas, Mashrou Dummar, à côté de la mosquée Khalid ibn al-Walid",open:"Toujours ouvert",open2:"Toujours ouvert",wa:"Demander sur le WhatsApp de l'annuaire",fb:"Le centre sur Facebook",scroll:"Faites défiler pour voir les services ↓",ownertitle:"Le propriétaire du centre",ownername:"Mazen Zreik",ownerdesc:"Propriétaire du Centre Mazen Zreik à Damas, Mashrou Dummar. Une équipe de spécialistes pour réfrigérateurs, climatiseurs, lave-linge, lave-vaisselle et chambres froides, pièces d'origine, service rapide et prix justes.",services:"Services",s1:"Réfrigérateurs",s2:"Climatiseurs",s3:"Lave-linge",s4:"Lave-vaisselle",s5:"Chambres froides",s6:"Réfrigérateurs industriels",s7:"Maintenance LG",s8:"Appareils inverter",why:"Pourquoi le Centre Mazen Zreik ?",w1:"Pièces d'origine",w2:"Service rapide",w3:"Techniciens experts",w4:"Prix justes",contact:"Adresse et contact",area:"Zone :",areaval:"Damas — Mashrou Dummar, à côté de la mosquée Khalid ibn al-Walid",hours:"Horaires :",note:"Le contact direct avec le centre sera ajouté dès que son numéro sera confirmé par son propriétaire.",foot:"Petites annonces de Damas et sa campagne — par",foot2:", entreprise française"}
 };
 function applyLang(){try{
-const l=localStorage.getItem("lubana-classifieds-lang");
+const l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lubana-classifieds-lang");
 if(l&&T[l]){
 document.documentElement.lang=l;document.documentElement.dir="ltr";
 document.querySelectorAll("[data-k]").forEach(e=>{if(T[l][e.dataset.k])e.textContent=T[l][e.dataset.k]});
