@@ -40,7 +40,7 @@ main{max-width:880px;margin:0 auto;padding:34px 20px 44px}
 .services div:hover{transform:translateY(-4px);background:#f3e9d2}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;text-align:center}
 .why div{font-weight:700;color:#5b1020;font-size:17px}
-.why span{display:block;font-size:28px;margin-bottom:4px;color:#c98a2d}
+.why i{font-style:normal}.why span{display:block;font-size:28px;margin-bottom:4px;color:#c98a2d}
 .meta{font-size:17px}
 .meta b{color:#7a1a2e}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -62,67 +62,82 @@ footer b{color:#d4af37}
 </head>
 <body>
 <header>
-  <div class="brand">إعلانات دمشق والريف<small>من Ahmad Hilal Design — شركة فرنسية</small></div>
-  <a class="back" href="https://damascus.ahmadhilal-design.fr/">العودة إلى الدليل</a>
+  <div class="brand"><span data-k="brand">إعلانات دمشق والريف</span><small data-k="brandsub">من Ahmad Hilal Design — شركة فرنسية</small></div>
+  <a class="back" data-k="back" href="https://damascus.ahmadhilal-design.fr/">العودة إلى الدليل</a>
 </header>
 <section class="hero">
   <video autoplay muted loop playsinline poster="mazen-poster.jpg" src="mazen-hero.mp4"></video>
   <div class="inner">
     <img class="logo" src="mazen-logo.webp" alt="فريق مركز مازن زريق للصيانة">
-    <br><span class="cat">حرفيون وخدمات — فريق مختصين بالصيانة</span>
-    <h1>مركز مازن زريق للصيانة</h1>
-    <p>صيانة الأجهزة المنزلية — دمشق، مشروع دمر، بجانب جامع خالد بن الوليد</p>
-    <span class="open">مفتوح دائماً</span>
+    <br><span class="cat" data-k="cat">حرفيون وخدمات — فريق مختصين بالصيانة</span>
+    <h1 data-k="name">مركز مازن زريق للصيانة</h1>
+    <p data-k="tagline">صيانة الأجهزة المنزلية — دمشق، مشروع دمر، بجانب جامع خالد بن الوليد</p>
+    <span class="open" data-k="open">مفتوح دائماً</span>
     <div class="cta">
-      <a class="wa" href="https://wa.me/905372582582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%A8%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D8%B2%D9%86%20%D8%B2%D8%B1%D9%8A%D9%82%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">استفسر عبر واتساب الدليل</a>
-      <a class="fb" href="https://www.facebook.com/profile.php?id=100063871602888" target="_blank" rel="noopener">صفحة المركز على فيسبوك</a>
+      <a class="wa" href="https://wa.me/905372582582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%A8%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D8%B2%D9%86%20%D8%B2%D8%B1%D9%8A%D9%82%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener" data-k="wa">استفسر عبر واتساب الدليل</a>
+      <a class="fb" href="https://www.facebook.com/profile.php?id=100063871602888" target="_blank" rel="noopener" data-k="fb">صفحة المركز على فيسبوك</a>
     </div>
   </div>
-  <div class="scroll">انزل لتشوف الخدمات ↓</div>
+  <div class="scroll" data-k="scroll">انزل لتشوف الخدمات ↓</div>
 </section>
 <main>
   <section class="card">
-    <h2>صاحب المركز</h2>
+    <h2 data-k="ownertitle">صاحب المركز</h2>
     <div class="owner">
       <img src="mazen-owner.jpg" alt="مازن زريق، صاحب مركز مازن زريق للصيانة">
       <div class="otxt">
-        <h3>مازن زريق</h3>
-        <p>صاحب مركز مازن زريق للصيانة في دمشق، مشروع دمر. فريق مختصين لصيانة البرادات والمكيفات والغسالات والجلايات وغرف التبريد، بقطع أصلية وخدمة سريعة وأسعار مناسبة.</p>
+        <h3 data-k="ownername">مازن زريق</h3>
+        <p data-k="ownerdesc">صاحب مركز مازن زريق للصيانة في دمشق، مشروع دمر. فريق مختصين لصيانة البرادات والمكيفات والغسالات والجلايات وغرف التبريد، بقطع أصلية وخدمة سريعة وأسعار مناسبة.</p>
       </div>
     </div>
   </section>
   <section class="card">
-    <h2>الخدمات</h2>
+    <h2 data-k="services">الخدمات</h2>
     <div class="services">
-      <div>برادات</div><div>مكيفات</div><div>غسالات</div>
-      <div>جلايات</div><div>غرف تبريد</div><div>برادات صناعية</div>
-      <div>صيانة LG</div><div>أجهزة إنفرتر</div>
+      <div data-k="s1">برادات</div><div data-k="s2">مكيفات</div><div data-k="s3">غسالات</div>
+      <div data-k="s4">جلايات</div><div data-k="s5">غرف تبريد</div><div data-k="s6">برادات صناعية</div>
+      <div data-k="s7">صيانة LG</div><div data-k="s8">أجهزة إنفرتر</div>
     </div>
   </section>
   <section class="card">
-    <h2>لماذا مركز مازن زريق؟</h2>
+    <h2 data-k="why">لماذا مركز مازن زريق؟</h2>
     <div class="why">
-      <div><span>✔</span>قطع أصلية</div>
-      <div><span>⚡</span>خدمة سريعة</div>
-      <div><span>★</span>فنيون خبراء</div>
-      <div><span>₺</span>أسعار مناسبة</div>
+      <div><span>✔</span><i data-k="w1">قطع أصلية</i></div>
+      <div><span>⚡</span><i data-k="w2">خدمة سريعة</i></div>
+      <div><span>★</span><i data-k="w3">فنيون خبراء</i></div>
+      <div><span>₺</span><i data-k="w4">أسعار مناسبة</i></div>
     </div>
   </section>
   <section class="card">
-    <h2>العنوان والتواصل</h2>
-    <p class="meta"><b>المنطقة:</b> دمشق — مشروع دمر، بجانب جامع خالد بن الوليد</p>
-    <p class="meta"><b>الدوام:</b> مفتوح دائماً</p>
+    <h2 data-k="contact">العنوان والتواصل</h2>
+    <p class="meta"><b data-k="area">المنطقة:</b> <span data-k="areaval">دمشق — مشروع دمر، بجانب جامع خالد بن الوليد</span></p>
+    <p class="meta"><b data-k="hours">الدوام:</b> <span data-k="open2">مفتوح دائماً</span></p>
     <div class="actions">
-      <a class="wa" href="https://wa.me/905372582582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%A8%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D8%B2%D9%86%20%D8%B2%D8%B1%D9%8A%D9%82%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">استفسر عبر واتساب الدليل</a>
-      <a class="fb" href="https://www.facebook.com/profile.php?id=100063871602888" target="_blank" rel="noopener">صفحة المركز على فيسبوك</a>
+      <a class="wa" href="https://wa.me/905372582582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%A8%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D8%B2%D9%86%20%D8%B2%D8%B1%D9%8A%D9%82%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener" data-k="wa">استفسر عبر واتساب الدليل</a>
+      <a class="fb" href="https://www.facebook.com/profile.php?id=100063871602888" target="_blank" rel="noopener" data-k="fb">صفحة المركز على فيسبوك</a>
     </div>
-    <p class="note">التواصل المباشر مع المركز يُضاف بعد تأكيد رقمه من صاحبه.</p>
+    <p class="note" data-k="note">التواصل المباشر مع المركز يُضاف بعد تأكيد رقمه من صاحبه.</p>
   </section>
 </main>
-<footer>إعلانات دمشق والريف — من <b>Ahmad Hilal Design</b>، شركة فرنسية</footer>
+<footer><span data-k="foot">إعلانات دمشق والريف — من</span> <b>Ahmad Hilal Design</b><span data-k="foot2">، شركة فرنسية</span></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script>
+<script>
+const T={
+en:{back:"Back to the directory",brand:"Damascus & Countryside Classifieds",brandsub:"By Ahmad Hilal Design — French company",cat:"Craftsmen & services — a specialist maintenance team",name:"Mazen Zreik Maintenance Center",tagline:"Home-appliance repair — Damascus, Mashrou Dummar, beside Khalid ibn al-Walid Mosque",open:"Always open",open2:"Always open",wa:"Ask on the directory WhatsApp",fb:"The center on Facebook",scroll:"Scroll to see the services ↓",ownertitle:"The center owner",ownername:"Mazen Zreik",ownerdesc:"Owner of Mazen Zreik Maintenance Center in Damascus, Mashrou Dummar. A specialist team repairing refrigerators, air conditioners, washing machines, dishwashers and cold rooms, with original parts, fast service and fair prices.",services:"Services",s1:"Refrigerators",s2:"Air conditioners",s3:"Washing machines",s4:"Dishwashers",s5:"Cold rooms",s6:"Industrial refrigerators",s7:"LG maintenance",s8:"Inverter appliances",why:"Why Mazen Zreik Center?",w1:"Original parts",w2:"Fast service",w3:"Expert technicians",w4:"Fair prices",contact:"Address & contact",area:"Area:",areaval:"Damascus — Mashrou Dummar, beside Khalid ibn al-Walid Mosque",hours:"Hours:",note:"Direct contact with the center will be added once its number is confirmed by its owner.",foot:"Damascus & Countryside Classifieds — by",foot2:", a French company"},
+tr:{back:"Dizine dön",brand:"Şam ve Kırsalı İlanları",brandsub:"Ahmad Hilal Design — Fransız şirketi",cat:"Ustalar ve hizmetler — uzman bakım ekibi",name:"Mazen Zreik Bakım Merkezi",tagline:"Ev aleti onarımı — Şam, Meşru Dummar, Halid bin Velid Camii yanı",open:"Her zaman açık",open2:"Her zaman açık",wa:"Dizin WhatsApp'ından sorun",fb:"Merkezin Facebook sayfası",scroll:"Hizmetleri görmek için kaydırın ↓",ownertitle:"Merkezin sahibi",ownername:"Mazen Zreik",ownerdesc:"Şam Meşru Dummar'daki Mazen Zreik Bakım Merkezi'nin sahibi. Buzdolabı, klima, çamaşır ve bulaşık makinesi ile soğuk oda onarımında uzman ekip; orijinal parça, hızlı servis ve uygun fiyat.",services:"Hizmetler",s1:"Buzdolapları",s2:"Klimalar",s3:"Çamaşır makineleri",s4:"Bulaşık makineleri",s5:"Soğuk odalar",s6:"Endüstriyel buzdolapları",s7:"LG bakımı",s8:"İnverter cihazlar",why:"Neden Mazen Zreik Merkezi?",w1:"Orijinal parça",w2:"Hızlı servis",w3:"Uzman teknisyenler",w4:"Uygun fiyatlar",contact:"Adres ve iletişim",area:"Bölge:",areaval:"Şam — Meşru Dummar, Halid bin Velid Camii yanı",hours:"Çalışma:",note:"Merkezle doğrudan iletişim, numarası sahibi tarafından onaylanınca eklenecektir.",foot:"Şam ve Kırsalı İlanları —",foot2:", bir Fransız şirketi"},
+fr:{back:"Retour à l'annuaire",brand:"Petites annonces de Damas et sa campagne",brandsub:"Par Ahmad Hilal Design — entreprise française",cat:"Artisans et services — une équipe de maintenance spécialisée",name:"Centre Mazen Zreik — Maintenance",tagline:"Réparation d'électroménager — Damas, Mashrou Dummar, à côté de la mosquée Khalid ibn al-Walid",open:"Toujours ouvert",open2:"Toujours ouvert",wa:"Demander sur le WhatsApp de l'annuaire",fb:"Le centre sur Facebook",scroll:"Faites défiler pour voir les services ↓",ownertitle:"Le propriétaire du centre",ownername:"Mazen Zreik",ownerdesc:"Propriétaire du Centre Mazen Zreik à Damas, Mashrou Dummar. Une équipe de spécialistes pour réfrigérateurs, climatiseurs, lave-linge, lave-vaisselle et chambres froides, pièces d'origine, service rapide et prix justes.",services:"Services",s1:"Réfrigérateurs",s2:"Climatiseurs",s3:"Lave-linge",s4:"Lave-vaisselle",s5:"Chambres froides",s6:"Réfrigérateurs industriels",s7:"Maintenance LG",s8:"Appareils inverter",why:"Pourquoi le Centre Mazen Zreik ?",w1:"Pièces d'origine",w2:"Service rapide",w3:"Techniciens experts",w4:"Prix justes",contact:"Adresse et contact",area:"Zone :",areaval:"Damas — Mashrou Dummar, à côté de la mosquée Khalid ibn al-Walid",hours:"Horaires :",note:"Le contact direct avec le centre sera ajouté dès que son numéro sera confirmé par son propriétaire.",foot:"Petites annonces de Damas et sa campagne — par",foot2:", entreprise française"}
+};
+try{
+const l=localStorage.getItem("lubana-classifieds-lang");
+if(l&&T[l]){
+document.documentElement.lang=l;document.documentElement.dir="ltr";
+document.querySelectorAll("[data-k]").forEach(e=>{if(T[l][e.dataset.k])e.textContent=T[l][e.dataset.k]});
+document.title=T[l].name+" — "+T[l].brand;
+}
+}catch(e){}
 </script>
 </body>
 </html>
