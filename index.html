@@ -239,11 +239,11 @@ body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
 <button type="button" onclick="goCat('cars')" data-i="sc2">🚗 سيارات</button>
 <button type="button" onclick="goCat('services')" data-i="sc3">🛠️ مهن وخدمات</button>
 <button type="button" onclick="goSec('daily')" data-i="sc4">📅 خدمات يومية</button>
-<button type="button" onclick="goSec('pharmacy')" data-i="sc5">💊 صيدليات مناوبة</button>
+<button type="button" onclick="goSec('ramadan')" data-i="sc9">🌙 رمضان</button>
 <button type="button" onclick="goSec('directories')" data-i="sc6">📖 دلائل دمشق</button>
 <button type="button" onclick="goSec('malls')" data-i="sc7">🛍️ مولات</button>
 <button type="button" onclick="goSec('airports')" data-i="sc8">✈️ مطارات</button>
-<button type="button" onclick="goSec('ramadan')" data-i="sc9">🌙 رمضان</button>
+<button type="button" onclick="goSec('pharmacy')" data-i="sc5">💊 صيدليات مناوبة</button>
 <button type="button" onclick="goSec('yallago')" data-i="sc10">🚕 يلا غو</button>
 <button type="button" onclick="goSec('apps')" data-i="sc11">📱 تطبيقات سوريا</button>
 <button type="button" onclick="goSec('hajj')" data-i="sc12">🕋 حج وعمرة</button>
@@ -293,17 +293,17 @@ body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
 <a class="embtn" href="tel:114"><b>114</b><span data-i="e114">المياه</span><small data-i="callnow">اضغط للاتصال</small></a>
 <a class="embtn" href="tel:133"><b>133</b><span data-i="e133">الهلال الأحمر</span><small data-i="callnow">اضغط للاتصال</small></a>
 </div>
-<div class="pharm" id="pharmacy">
-<h2 data-i="pharm">الصيدليات المناوبة</h2>
-<p class="sub" data-i="pharms">قائمة الصيدليات المناوبة في دمشق والريف تُحدَّث يومياً من لوبانا عبر واتساب</p>
-<div class="phgrid">
-<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
-<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
-<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
-</div>
-<button class="btn phbtn" onclick="askPharmacy()"><span data-i="pharmbtn">اسأل لوبانا عن صيدلية مناوبة عبر واتساب</span><small data-i="pharmbtns">أو أخبرنا بصيدلية مناوبة لننشرها</small></button>
-</div>
 </section>
+
+<section class="daily ramadan" id="ramadan">
+<h2 data-rm="title">🌙 روزنامة رمضان — دمشق</h2>
+<p class="sub" data-rm="sub">التاريخ الهجري اليوم، العدّ التنازلي لرمضان، ومواقيت الإمساك والإفطار في دمشق</p>
+<div id="ramadanBox"><p class="rlabel" data-rm="loading">جارٍ التحميل…</p></div>
+<button class="rbtn" id="ramadanBtn" type="button" data-rm="show">📅 عرض روزنامة الشهر كاملة</button>
+<div class="rtwrap" id="ramadanTable" hidden></div>
+<p class="rnote" data-rm="note">الموعد فلكي تقديري ويخضع لرؤية الهلال والإعلان الرسمي في سوريا — المواقيت محسوبة لمدينة دمشق</p>
+</section>
+
 
 
 <section class="daily" id="daily">
@@ -378,13 +378,19 @@ body.rail-hidden .hero-video,body.rail-hidden .hero-pause{display:none}
 </section>
 
 
-<section class="daily ramadan" id="ramadan">
-<h2 data-rm="title">🌙 روزنامة رمضان — دمشق</h2>
-<p class="sub" data-rm="sub">التاريخ الهجري اليوم، العدّ التنازلي لرمضان، ومواقيت الإمساك والإفطار في دمشق</p>
-<div id="ramadanBox"><p class="rlabel" data-rm="loading">جارٍ التحميل…</p></div>
-<button class="rbtn" id="ramadanBtn" type="button" data-rm="show">📅 عرض روزنامة الشهر كاملة</button>
-<div class="rtwrap" id="ramadanTable" hidden></div>
-<p class="rnote" data-rm="note">الموعد فلكي تقديري ويخضع لرؤية الهلال والإعلان الرسمي في سوريا — المواقيت محسوبة لمدينة دمشق</p>
+
+
+<section class="daily">
+<div class="pharm" id="pharmacy" style="margin-top:0;border-top:0;padding-top:0">
+<h2 data-i="pharm">الصيدليات المناوبة</h2>
+<p class="sub" data-i="pharms">قائمة الصيدليات المناوبة في دمشق والريف تُحدَّث يومياً من لوبانا عبر واتساب</p>
+<div class="phgrid">
+<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
+<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
+<div class="phcard"><b data-i="pharmwait">بانتظار قائمة اليوم</b><span data-i="pharmwait2">ستظهر هنا أسماء الصيدليات المناوبة وعناوينها فور وصولها</span></div>
+</div>
+<button class="btn phbtn" onclick="askPharmacy()"><span data-i="pharmbtn">اسأل لوبانا عن صيدلية مناوبة عبر واتساب</span><small data-i="pharmbtns">أو أخبرنا بصيدلية مناوبة لننشرها</small></button>
+</div>
 </section>
 
 <section class="daily" id="airports">
